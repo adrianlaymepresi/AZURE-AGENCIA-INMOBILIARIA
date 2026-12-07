@@ -1,0 +1,83 @@
+name: legacy-prime-azure
+
+x-comun: &comun
+  restart: unless-stopped
+  init: true
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  backend:
+    <<: *comun
+    image: ${IMAGEN_BACKEND:?Falta imagen backend}
+    env_file:
+      - path: ./backend.env
+        format: raw
+    expose: ["3001"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/salud').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+  admin:
+    <<: *comun
+    image: ${IMAGEN_ADMIN:?Falta imagen admin}
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_API_URL: /api
+      API_INTERNAL_URL: http://backend:3001/api
+    expose: ["3000"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+  publica:
+    <<: *comun
+    image: ${IMAGEN_PUBLICA:?Falta imagen publica}
+    environment:
+      NODE_ENV: production
+      PORT: "3002"
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_API_URL: http://backend:3001/api
+      API_INTERNAL_URL: http://backend:3001/api
+    expose: ["3002"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+  nginx:
+    <<: *comun
+    image: nginx:1.28-alpine
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./nginx:/etc/nginx/conf.d:ro
+      - /var/www/letsencrypt:/var/www/letsencrypt:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+      admin:
+        condition: service_healthy
+      publica:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

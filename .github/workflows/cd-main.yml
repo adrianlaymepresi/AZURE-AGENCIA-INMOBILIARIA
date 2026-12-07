@@ -1,0 +1,264 @@
+name: CD MAIN - Azure
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: legacy-prime-azure-infra
+  cancel-in-progress: false
+jobs:
+  imagenes:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      backend: ${{ steps.imagenes.outputs.backend }}
+      admin: ${{ steps.imagenes.outputs.admin }}
+      publica: ${{ steps.imagenes.outputs.publica }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Construir y publicar tres imagenes por version
+        id: imagenes
+        env:
+          REPO_BACKEND: ${{ vars.DOCKERHUB_IMAGE_BACKEND }}
+          REPO_ADMIN: ${{ vars.DOCKERHUB_IMAGE_ADMIN }}
+          REPO_PUBLICA: ${{ vars.DOCKERHUB_IMAGE_PUBLICA }}
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ vars.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+          NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID }}
+        run: |
+          set -euo pipefail
+          for nombre in REPO_BACKEND REPO_ADMIN REPO_PUBLICA NEXT_PUBLIC_GOOGLE_MAPS_API_KEY NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID; do
+            [[ -n "${!nombre:-}" ]] || { echo "Falta $nombre" >&2; exit 1; }
+          done
+          etiqueta="sha-${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for componente in backend admin publica; do
+            case "$componente" in
+              backend) ruta=WEBADMIN/backend; repo="$REPO_BACKEND" ;;
+              admin) ruta=WEBADMIN/frontend; repo="$REPO_ADMIN" ;;
+              publica) ruta=WEBPUBLICA/frontend; repo="$REPO_PUBLICA" ;;
+            esac
+            [[ "$repo" == "adrianlayme/legacy-prime-azure-$componente" ]] || { echo "Repositorio Docker no autorizado: $repo" >&2; exit 1; }
+            args=()
+            if [[ "$componente" != backend ]]; then
+              url_api=/api
+              # La web publica usa SSR; mantener el contrato de su Dockerfile existente.
+              if [[ "$componente" == publica ]]; then url_api=http://backend:3001/api; fi
+              args+=(--build-arg "NEXT_PUBLIC_API_URL=$url_api" --build-arg "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=$NEXT_PUBLIC_GOOGLE_MAPS_API_KEY" --build-arg "NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID=$NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID")
+            fi
+            archivo="$RUNNER_TEMP/$componente-metadata.json"
+            docker buildx build --platform linux/amd64 --push --tag "$repo:$etiqueta" --metadata-file "$archivo" "${args[@]}" "$ruta"
+            digest=$(jq -er '."containerimage.digest"' "$archivo")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            echo "$componente=$repo@$digest" >> "$GITHUB_OUTPUT"
+          done
+  desplegar:
+    if: github.ref == 'refs/heads/main'
+    needs: imagenes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      ARM_USE_OIDC: 'true'
+      ARM_USE_AZUREAD: 'true'
+      AZURE_STATE_RESOURCE_GROUP: ${{ vars.AZURE_STATE_RESOURCE_GROUP }}
+      AZURE_STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+      AZURE_STATE_CONTAINER: ${{ vars.AZURE_STATE_CONTAINER }}
+      AZURE_STATE_KEY: ${{ vars.AZURE_STATE_KEY }}
+      TF_IN_AUTOMATION: 'true'
+      TF_VAR_resource_group_name: ${{ vars.TF_VAR_RESOURCE_GROUP_NAME }}
+      TF_VAR_location: ${{ vars.TF_VAR_LOCATION }}
+      TF_VAR_vm_name: ${{ vars.TF_VAR_VM_NAME }}
+      TF_VAR_vm_size: ${{ vars.TF_VAR_VM_SIZE }}
+      TF_VAR_admin_username: ${{ vars.TF_VAR_ADMIN_USERNAME }}
+      TF_VAR_os_disk_size_gb: ${{ vars.TF_VAR_OS_DISK_SIZE_GB }}
+      TF_VAR_os_disk_type: ${{ vars.TF_VAR_OS_DISK_TYPE }}
+      TF_VAR_image_publisher: ${{ vars.TF_VAR_IMAGE_PUBLISHER }}
+      TF_VAR_image_offer: ${{ vars.TF_VAR_IMAGE_OFFER }}
+      TF_VAR_image_sku: ${{ vars.TF_VAR_IMAGE_SKU }}
+      TF_VAR_image_version: ${{ vars.TF_VAR_IMAGE_VERSION }}
+      TF_VAR_ssh_public_key: ${{ vars.TF_VAR_SSH_PUBLIC_KEY }}
+      TF_VAR_dns_label_publica: ${{ vars.TF_VAR_DNS_LABEL_PUBLICA }}
+      TF_VAR_dns_label_admin: ${{ vars.TF_VAR_DNS_LABEL_ADMIN }}
+      TF_VAR_vnet_name: ${{ vars.TF_VAR_VNET_NAME }}
+      TF_VAR_vnet_cidr: ${{ vars.TF_VAR_VNET_CIDR }}
+      TF_VAR_subnet_name: ${{ vars.TF_VAR_SUBNET_NAME }}
+      TF_VAR_subnet_cidr: ${{ vars.TF_VAR_SUBNET_CIDR }}
+      TF_VAR_nsg_name: ${{ vars.TF_VAR_NSG_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.12.2'
+          terraform_wrapper: false
+      - name: Inicializar Terraform
+        run: |
+          set -euo pipefail
+          for nombre in ARM_CLIENT_ID ARM_TENANT_ID ARM_SUBSCRIPTION_ID AZURE_STATE_RESOURCE_GROUP AZURE_STORAGE_ACCOUNT AZURE_STATE_CONTAINER AZURE_STATE_KEY; do
+            [[ -n "${!nombre:-}" ]] || { echo "Falta $nombre" >&2; exit 1; }
+          done
+          for nombre in resource_group_name location vm_name vm_size admin_username os_disk_size_gb os_disk_type image_publisher image_offer image_sku image_version ssh_public_key dns_label_publica dns_label_admin vnet_name vnet_cidr subnet_name subnet_cidr nsg_name; do
+            variable="TF_VAR_$nombre"
+            [[ -n "${!variable:-}" ]] || { echo "Falta $variable" >&2; exit 1; }
+          done
+          # No permitir que este paquete opere sobre grupos/estados ajenos.
+          [[ "$TF_VAR_resource_group_name" == rg-legacy-prime-azure ]]
+          [[ "$AZURE_STATE_RESOURCE_GROUP" == rg-legacy-prime-azure-tfstate ]]
+          [[ "$AZURE_STORAGE_ACCOUNT" == stlegacyprimeaztfstate ]]
+          [[ "$AZURE_STATE_CONTAINER" == tfstate && "$AZURE_STATE_KEY" == legacy-prime-azure.tfstate ]]
+          terraform -chdir=terraform init -input=false \
+            -backend-config="resource_group_name=$AZURE_STATE_RESOURCE_GROUP" \
+            -backend-config="storage_account_name=$AZURE_STORAGE_ACCOUNT" \
+            -backend-config="container_name=$AZURE_STATE_CONTAINER" \
+            -backend-config="key=$AZURE_STATE_KEY"
+          terraform -chdir=terraform validate
+      - name: Comprobar configuracion antes de crear infraestructura
+        env:
+          SSH_KEY: ${{ secrets.AZURE_SSH_PRIVATE_KEY }}
+          HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          JWT_ACCESS: ${{ secrets.JWT_ACCESS_SECRET }}
+          JWT_REFRESH: ${{ secrets.JWT_REFRESH_SECRET }}
+          GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          CERTBOT_EMAIL: ${{ vars.CERTBOT_EMAIL }}
+          BUCKET_IMAGENES: ${{ vars.SUPABASE_STORAGE_BUCKET_IMAGENES }}
+          BUCKET_USUARIOS: ${{ vars.SUPABASE_STORAGE_BUCKET_IMAGENES_USUARIOS }}
+          BUCKET_DOCUMENTOS: ${{ vars.SUPABASE_STORAGE_BUCKET_DOCUMENTOS }}
+          BUCKET_CONFIG: ${{ vars.SUPABASE_STORAGE_BUCKET_CONFIGURACIONES }}
+        run: |
+          set -euo pipefail
+          for nombre in SSH_KEY HUB_TOKEN SUPABASE_URL SUPABASE_KEY JWT_ACCESS JWT_REFRESH GOOGLE_MAPS_KEY CERTBOT_EMAIL BUCKET_IMAGENES BUCKET_USUARIOS BUCKET_DOCUMENTOS BUCKET_CONFIG; do
+            [[ -n "${!nombre:-}" ]] || { echo "Falta $nombre" >&2; exit 1; }
+          done
+          [[ "$JWT_ACCESS" != "$JWT_REFRESH" ]] || { echo 'JWT deben ser diferentes' >&2; exit 1; }
+          [[ "$TF_VAR_location" == northcentralus && "$TF_VAR_vm_size" == Standard_B2als_v2 ]] || { echo 'Cambio de dimension o region: revisar presupuesto y workflow.' >&2; exit 1; }
+          umask 077
+          archivo=$(mktemp)
+          trap 'rm -f "$archivo"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$archivo"
+          [[ "$(ssh-keygen -y -f "$archivo" | awk '{print $1,$2}')" == "$(printf '%s' "$TF_VAR_ssh_public_key" | awk '{print $1,$2}')" ]] || { echo 'El par SSH no coincide.' >&2; exit 1; }
+      - name: Plan sin destrucciones ni reemplazos inesperados
+        run: |
+          terraform -chdir=terraform plan -input=false -lock-timeout=5m -out=deploy.tfplan
+          terraform -chdir=terraform show -json deploy.tfplan | jq -e 'all(.resource_changes[]?; (.change.actions | index("delete")) == null)' >/dev/null
+      - name: Crear o actualizar infraestructura
+        run: terraform -chdir=terraform apply -input=false -lock-timeout=5m deploy.tfplan
+      - name: Instalar Ansible
+        run: pipx install ansible-core==2.19.5
+      - name: Preparar conexion SSH verificada
+        env:
+          AZURE_SSH_PRIVATE_KEY: ${{ secrets.AZURE_SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          ip=$(terraform -chdir=terraform output -raw ip_publica)
+          directorio="$RUNNER_TEMP/legacy-prime-ssh"
+          install -d -m 700 "$directorio"
+          umask 077
+          printf '%s\n' "$AZURE_SSH_PRIVATE_KEY" > "$directorio/id_ed25519"
+          # Comprobar el par de llaves antes de usarlo.
+          [[ "$(ssh-keygen -y -f "$directorio/id_ed25519" | awk '{print $1,$2}')" == "$(printf '%s' "$TF_VAR_ssh_public_key" | awk '{print $1,$2}')" ]]
+          # Confiar en la clave de host obtenida por el plano de control autenticado de Azure, no por ssh-keyscan.
+          resultado=$(az vm run-command invoke --resource-group "$TF_VAR_resource_group_name" --name "$TF_VAR_vm_name" --command-id RunShellScript --scripts 'cloud-init status --wait >/dev/null; cat /etc/ssh/ssh_host_ed25519_key.pub' --query 'value[0].message' -o tsv)
+          clave=$(printf '%s\n' "$resultado" | awk '$1=="ssh-ed25519" {print $1,$2; exit}')
+          [[ "$clave" == ssh-ed25519\ * ]] || { echo 'No se obtuvo clave de host de Azure' >&2; exit 1; }
+          printf '%s %s\n' "$ip" "$clave" > "$directorio/known_hosts"
+          runner_ip=$(curl -4fsS --retry 3 https://api.ipify.org)
+          python - "$runner_ip" <<'PYTHON'
+          import ipaddress,sys
+          assert ipaddress.ip_address(sys.argv[1]).version == 4
+          PYTHON
+          az network nsg rule create --resource-group "$TF_VAR_resource_group_name" --nsg-name "$TF_VAR_nsg_name" --name ssh-github-temporal --priority 300 --direction Inbound --access Allow --protocol Tcp --source-address-prefixes "$runner_ip/32" --source-port-ranges '*' --destination-address-prefixes '*' --destination-port-ranges 22 --output none
+          printf 'SSH_DIR=%s\n' "$directorio" >> "$GITHUB_ENV"
+          printf 'VM_IP=%s\n' "$ip" >> "$GITHUB_ENV"
+      - name: Configurar y desplegar
+        env:
+          IMAGEN_BACKEND: ${{ needs.imagenes.outputs.backend }}
+          IMAGEN_ADMIN: ${{ needs.imagenes.outputs.admin }}
+          IMAGEN_PUBLICA: ${{ needs.imagenes.outputs.publica }}
+          CERTBOT_EMAIL: ${{ vars.CERTBOT_EMAIL }}
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_STORAGE_BUCKET_IMAGENES: ${{ vars.SUPABASE_STORAGE_BUCKET_IMAGENES }}
+          SUPABASE_STORAGE_BUCKET_IMAGENES_USUARIOS: ${{ vars.SUPABASE_STORAGE_BUCKET_IMAGENES_USUARIOS }}
+          SUPABASE_STORAGE_BUCKET_DOCUMENTOS: ${{ vars.SUPABASE_STORAGE_BUCKET_DOCUMENTOS }}
+          SUPABASE_STORAGE_BUCKET_CONFIGURACIONES: ${{ vars.SUPABASE_STORAGE_BUCKET_CONFIGURACIONES }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
+          JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: |
+          set -euo pipefail
+          python - <<'PYTHON'
+          import json,os,subprocess
+          nombres=['SUPABASE_URL','SUPABASE_STORAGE_BUCKET_IMAGENES','SUPABASE_STORAGE_BUCKET_IMAGENES_USUARIOS','SUPABASE_STORAGE_BUCKET_DOCUMENTOS','SUPABASE_STORAGE_BUCKET_CONFIGURACIONES','SUPABASE_SECRET_KEY','JWT_ACCESS_SECRET','JWT_REFRESH_SECRET','GOOGLE_MAPS_API_KEY','DOCKERHUB_USERNAME','DOCKERHUB_TOKEN','CERTBOT_EMAIL','IMAGEN_BACKEND','IMAGEN_ADMIN','IMAGEN_PUBLICA']
+          for n in nombres:
+              v=os.environ.get(n,'')
+              if not v or '\n' in v or '\r' in v: raise SystemExit('Valor ausente o invalido: '+n)
+          if os.environ['JWT_ACCESS_SECRET']==os.environ['JWT_REFRESH_SECRET']: raise SystemExit('Los secretos JWT deben ser diferentes')
+          outputs=json.loads(subprocess.check_output(['terraform','-chdir=terraform','output','-json']))
+          val=lambda k:outputs[k]['value']
+          ssh=os.environ['SSH_DIR']
+          inventario={'azure':{'hosts':{'servidor':{'ansible_host':val('ip_publica'),'ansible_user':os.environ['TF_VAR_admin_username'],'ansible_ssh_private_key_file':ssh+'/id_ed25519','ansible_ssh_common_args':'-o StrictHostKeyChecking=yes -o UserKnownHostsFile='+ssh+'/known_hosts'}}}}
+          config={k:val(k) for k in ['dns_publica','dns_admin','ip_privada_secundaria','prefijo_subred']}
+          config.update({k.lower():os.environ[k] for k in ['CERTBOT_EMAIL','IMAGEN_BACKEND','IMAGEN_ADMIN','IMAGEN_PUBLICA']})
+          for nombre,obj in [('inventario.json',inventario),('config.json',config)]:
+              with open(ssh+'/'+nombre,'w') as f:json.dump(obj,f)
+          PYTHON
+          export ANSIBLE_HOST_KEY_CHECKING=True
+          export ANSIBLE_RETRY_FILES_ENABLED=False
+          export ANSIBLE_PYTHON_INTERPRETER=auto_silent
+          export ANSIBLE_TIMEOUT=30
+          export ANSIBLE_PIPELINING=True
+          ansible-playbook -i "$SSH_DIR/inventario.json" ansible/playbook.yml --extra-vars "@$SSH_DIR/config.json"
+      - name: Verificar HTTPS y publicar URLs
+        run: |
+          set -euo pipefail
+          publica=$(terraform -chdir=terraform output -raw dns_publica)
+          admin=$(terraform -chdir=terraform output -raw dns_admin)
+          for url in "https://$publica/" "https://$admin/login" "https://$publica/api/salud" "https://$admin/api/salud"; do
+            codigo=$(curl --silent --show-error --fail --location --max-time 30 --retry 3 --retry-all-errors --output /dev/null --write-out '%{http_code}' "$url")
+            [[ "$codigo" == 200 ]] || { echo "Respuesta no esperada: $codigo $url" >&2; exit 1; }
+          done
+          {
+            echo '## Legacy Prime — Azure: HTTPS verificado'
+            echo "- WEBPUBLICA: https://$publica/"
+            echo "- WEBADMIN: https://$admin/"
+            echo "- API: https://$admin/api"
+            echo "- API publica: https://$publica/api"
+            echo "- IPv4 publica: $(terraform -chdir=terraform output -raw ip_publica)"
+            echo "- IPv4 admin: $(terraform -chdir=terraform output -raw ip_admin)"
+            echo '- Verificacion HTTP 200 y TLS valida; falta prueba funcional interactiva de login y datos.'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Cerrar SSH temporal y eliminar archivos privados del runner
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/legacy-prime-ssh"
+          rm -f terraform/deploy.tfplan
+          if az network nsg show -g "$TF_VAR_resource_group_name" -n "$TF_VAR_nsg_name" -o none 2>/dev/null; then
+            regla=$(az network nsg rule list -g "$TF_VAR_resource_group_name" --nsg-name "$TF_VAR_nsg_name" --query "[?name=='ssh-github-temporal'].name | [0]" -o tsv)
+            if [[ "$regla" == ssh-github-temporal ]]; then
+              az network nsg rule delete -g "$TF_VAR_resource_group_name" --nsg-name "$TF_VAR_nsg_name" -n ssh-github-temporal
+            fi
+          fi
+      - name: Avisar de posible infraestructura activa tras fallo
+        if: failure()
+        run: echo 'El despliegue fallo. Verifica el grupo de ejecucion y usa Destroy si no necesitas conservarlo; puede seguir consumiendo credito.' >> "$GITHUB_STEP_SUMMARY"

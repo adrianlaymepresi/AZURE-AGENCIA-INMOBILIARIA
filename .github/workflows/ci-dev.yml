@@ -1,0 +1,122 @@
+name: CI DEV - Pruebas
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-dev-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend-rapidas:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: WEBADMIN/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.11.1'
+          cache: npm
+          cache-dependency-path: WEBADMIN/backend/package-lock.json
+      - run: npm ci
+      - run: npm run test:unitarias -- --ci
+      - run: npm run test:integracion -- --ci
+  backend-persistencia:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: WEBADMIN/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.11.1'
+          cache: npm
+          cache-dependency-path: WEBADMIN/backend/package-lock.json
+      - run: npm ci
+      - run: npm run qa:supabase:iniciar
+      - run: npm run qa:supabase:estado
+      - run: npm run test:integracion:real -- --ci
+      - if: always()
+        run: npm run qa:supabase:detener
+  e2e-webadmin:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.11.1'
+          cache: npm
+          cache-dependency-path: |
+            WEBADMIN/backend/package-lock.json
+            WEBADMIN/frontend/package-lock.json
+      - run: npm ci
+        working-directory: WEBADMIN/backend
+      - run: npm run qa:supabase:iniciar
+        working-directory: WEBADMIN/backend
+      - run: npm ci
+        working-directory: WEBADMIN/frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: WEBADMIN/frontend
+      - run: npm run test:e2e
+        working-directory: WEBADMIN/frontend
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-webadmin-evidencias
+          path: |
+            WEBADMIN/frontend/playwright-report/
+            WEBADMIN/frontend/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+      - if: always()
+        run: npm run qa:supabase:detener
+        working-directory: WEBADMIN/backend
+  e2e-webpublica:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.11.1'
+          cache: npm
+          cache-dependency-path: |
+            WEBADMIN/backend/package-lock.json
+            WEBPUBLICA/frontend/package-lock.json
+      - run: npm ci
+        working-directory: WEBADMIN/backend
+      - run: npm run qa:supabase:iniciar
+        working-directory: WEBADMIN/backend
+      - run: npm ci
+        working-directory: WEBPUBLICA/frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: WEBPUBLICA/frontend
+      - run: npm run test:e2e
+        working-directory: WEBPUBLICA/frontend
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-webpublica-evidencias
+          path: |
+            WEBPUBLICA/frontend/playwright-report/
+            WEBPUBLICA/frontend/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+      - if: always()
+        run: npm run qa:supabase:detener
+        working-directory: WEBADMIN/backend

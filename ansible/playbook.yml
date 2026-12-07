@@ -1,0 +1,210 @@
+---
+- name: Configurar y desplegar Legacy Prime en Azure
+  hosts: azure
+  become: true
+  gather_facts: false
+  vars:
+    directorio: /opt/legacy-prime-azure
+    certificado: /etc/letsencrypt/live/legacy-prime-azure/fullchain.pem
+  tasks:
+    - name: Esperar SSH
+      ansible.builtin.wait_for_connection:
+        timeout: 300
+    - name: Esperar cloud-init
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+    - name: Obtener datos de red
+      ansible.builtin.setup:
+    - name: Instalar servicio persistente de IP secundaria
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/legacy-prime-ip-secundaria.service
+        mode: '0644'
+        content: |
+          [Unit]
+          Description=IP privada secundaria de Legacy Prime Azure
+          Wants=network-online.target
+          After=network-online.target
+          Before=docker.service
+
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/sbin/ip address replace {{ ip_privada_secundaria }}/{{ prefijo_subred }} dev {{ ansible_default_ipv4.interface }}
+          RemainAfterExit=yes
+
+          [Install]
+          WantedBy=multi-user.target
+      register: servicio_ip
+    - name: Activar IP privada secundaria sin cambiar la ruta principal
+      ansible.builtin.systemd_service:
+        name: legacy-prime-ip-secundaria
+        daemon_reload: true
+        enabled: true
+        state: "{{ 'restarted' if servicio_ip.changed else 'started' }}"
+    - name: Instalar dependencias
+      ansible.builtin.apt:
+        name: [ca-certificates, curl, certbot, git]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Crear directorio de llaves APT
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: '0755'
+    - name: Descargar llave oficial de Docker
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        dest: /etc/apt/keyrings/docker.asc
+        mode: '0644'
+    - name: Configurar repositorio oficial Docker
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/docker.sources
+        mode: '0644'
+        content: |
+          Types: deb
+          URIs: https://download.docker.com/linux/ubuntu
+          Suites: {{ ansible_distribution_release }}
+          Components: stable
+          Architectures: amd64
+          Signed-By: /etc/apt/keyrings/docker.asc
+    - name: Instalar Docker y Compose
+      ansible.builtin.apt:
+        name: [docker-ce, docker-ce-cli, containerd.io, docker-buildx-plugin, docker-compose-plugin]
+        state: present
+        update_cache: true
+    - name: Habilitar Docker
+      ansible.builtin.systemd_service:
+        name: docker
+        enabled: true
+        state: started
+    - name: Crear directorios de despliegue
+      ansible.builtin.file:
+        path: "{{ item.ruta }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "{{ item.modo }}"
+      loop:
+        - {ruta: '{{ directorio }}', modo: '0700'}
+        - {ruta: '{{ directorio }}/nginx', modo: '0755'}
+        - {ruta: /var/www/letsencrypt, modo: '0755'}
+        - {ruta: /etc/letsencrypt, modo: '0755'}
+        - {ruta: /etc/letsencrypt/renewal-hooks/deploy, modo: '0755'}
+    - name: Copiar Compose
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../compose.yaml"
+        dest: '{{ directorio }}/compose.yaml'
+        mode: '0644'
+    - name: Configurar entorno de aplicaciones
+      ansible.builtin.template:
+        src: backend.env.j2
+        dest: '{{ directorio }}/backend.env'
+        owner: root
+        group: root
+        mode: '0600'
+      no_log: true
+    - name: Configurar imagenes de esta version
+      ansible.builtin.template:
+        src: compose.env.j2
+        dest: '{{ directorio }}/.env'
+        mode: '0600'
+    - name: Comprobar certificado existente
+      ansible.builtin.stat:
+        path: '{{ certificado }}'
+        follow: true
+      register: cert
+    - name: Preparar Nginx HTTP o HTTPS existente
+      ansible.builtin.template:
+        src: nginx.conf.j2
+        dest: '{{ directorio }}/nginx/default.conf'
+        mode: '0644'
+      vars:
+        tls_activo: '{{ cert.stat.exists }}'
+    - name: Descargar imagenes con autenticacion temporal
+      block:
+        - name: Autenticar Docker Hub
+          ansible.builtin.command:
+            argv: [docker, login, --username, "{{ lookup('ansible.builtin.env', 'DOCKERHUB_USERNAME') }}", --password-stdin]
+            stdin: "{{ lookup('ansible.builtin.env', 'DOCKERHUB_TOKEN') }}"
+          no_log: true
+        - name: Validar Compose sin mostrar variables
+          ansible.builtin.command: docker compose config --quiet
+          args:
+            chdir: '{{ directorio }}'
+          changed_when: false
+          no_log: true
+        - name: Descargar imagenes
+          ansible.builtin.command: docker compose pull
+          args:
+            chdir: '{{ directorio }}'
+      always:
+        - name: Eliminar credencial del servidor
+          ansible.builtin.command: docker logout
+          changed_when: false
+          no_log: true
+    - name: Levantar contenedores y esperar salud
+      ansible.builtin.command: docker compose up -d --wait --wait-timeout 240
+      args:
+        chdir: '{{ directorio }}'
+    - name: Validar Nginx
+      ansible.builtin.command: docker compose exec -T nginx nginx -t
+      args:
+        chdir: '{{ directorio }}'
+      changed_when: false
+    - name: Recargar Nginx
+      ansible.builtin.command: docker compose exec -T nginx nginx -s reload
+      args:
+        chdir: '{{ directorio }}'
+    - name: Verificar resolucion y llegada HTTP por los dos nombres desde el runner
+      ansible.builtin.uri:
+        url: 'http://{{ item }}/.well-known/acme-challenge/verificacion-azure'
+        status_code: 404
+        timeout: 10
+      delegate_to: localhost
+      become: false
+      register: prueba_http
+      until: prueba_http is succeeded
+      retries: 18
+      delay: 10
+      loop: ['{{ dns_publica }}', '{{ dns_admin }}']
+    - name: Probar ACME staging sin instalar certificado de prueba
+      ansible.builtin.command:
+        argv: [certbot, certonly, --dry-run, --webroot, -w, /var/www/letsencrypt, --non-interactive, --agree-tos, --email, '{{ certbot_email }}', --cert-name, legacy-prime-azure, -d, '{{ dns_publica }}', -d, '{{ dns_admin }}']
+      when: not cert.stat.exists
+    - name: Emitir o renovar certificado real solo cuando corresponda
+      ansible.builtin.command:
+        argv: [certbot, certonly, --webroot, -w, /var/www/letsencrypt, --non-interactive, --agree-tos, --email, '{{ certbot_email }}', --cert-name, legacy-prime-azure, -d, '{{ dns_publica }}', -d, '{{ dns_admin }}', --keep-until-expiring]
+    - name: Activar TLS en ambos hosts
+      ansible.builtin.template:
+        src: nginx.conf.j2
+        dest: '{{ directorio }}/nginx/default.conf'
+        mode: '0644'
+      vars:
+        tls_activo: true
+    - name: Validar configuracion TLS
+      ansible.builtin.command: docker compose exec -T nginx nginx -t
+      args:
+        chdir: '{{ directorio }}'
+      changed_when: false
+    - name: Recargar Nginx con TLS
+      ansible.builtin.command: docker compose exec -T nginx nginx -s reload
+      args:
+        chdir: '{{ directorio }}'
+    - name: Configurar recarga despues de renovar certificado
+      ansible.builtin.copy:
+        dest: /etc/letsencrypt/renewal-hooks/deploy/legacy-prime-nginx
+        mode: '0755'
+        content: |
+          #!/bin/sh
+          set -eu
+          cd /opt/legacy-prime-azure
+          docker compose exec -T nginx nginx -t
+          docker compose exec -T nginx nginx -s reload
+    - name: Habilitar renovacion de certificados
+      ansible.builtin.systemd_service:
+        name: certbot.timer
+        enabled: true
+        state: started
+    - name: Eliminar imagenes antiguas no usadas en esta VM dedicada
+      ansible.builtin.command: docker image prune -a -f --filter until=48h
+      changed_when: false
