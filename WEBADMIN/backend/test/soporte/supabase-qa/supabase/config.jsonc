@@ -1,0 +1,38 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "legacy-prime-qa",
+  "api": {
+    "enabled": true,
+    "port": 55421,
+    "schemas": ["public"],
+    "extra_search_path": ["public", "extensions"],
+    "max_rows": 1000,
+    "tls": { "enabled": false }
+  },
+  "db": {
+    "port": 55422,
+    "shadow_port": 55420,
+    "health_timeout": "3m",
+    "major_version": 17,
+    "pooler": { "enabled": false },
+    "migrations": { "enabled": true },
+    "seed": { "enabled": false }
+  },
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false },
+  "local_smtp": { "enabled": false },
+  "storage": {
+    "enabled": true,
+    "file_size_limit": "10MiB",
+    "s3_protocol": { "enabled": false },
+    "analytics": { "enabled": false },
+    "vector": { "enabled": false }
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:3100",
+    "enable_signup": false
+  },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}

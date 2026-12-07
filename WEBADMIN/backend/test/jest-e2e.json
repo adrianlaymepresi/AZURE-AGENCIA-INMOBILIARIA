@@ -1,0 +1,29 @@
+{
+  "displayName": "e2e-api",
+  "moduleFileExtensions": [
+    "js",
+    "json",
+    "ts"
+  ],
+  "rootDir": "..",
+  "testEnvironment": "node",
+  "testMatch": [
+    "<rootDir>/test/e2e/**/*.e2e-spec.ts"
+  ],
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "collectCoverageFrom": [
+    "src/**/*.ts"
+  ],
+  "coverageDirectory": "coverage/e2e",
+  "coverageReporters": [
+    "text",
+    "text-summary",
+    "html",
+    "json",
+    "json-summary",
+    "lcov"
+  ],
+  "testTimeout": 30000
+}

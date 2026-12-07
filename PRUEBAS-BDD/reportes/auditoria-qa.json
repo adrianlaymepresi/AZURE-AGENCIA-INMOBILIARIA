@@ -1,0 +1,28 @@
+{
+  "fecha": "2026-11-29T01:06:39.179Z",
+  "destino": "http://127.0.0.1:55421",
+  "registros": {
+    "rol": 4,
+    "empleado": 0,
+    "usuario": 0,
+    "cliente": 0,
+    "propietario": 0,
+    "direccion": 0,
+    "propiedad": 0,
+    "detallepropiedad": 0,
+    "imagenpropiedad": 0,
+    "documentopropiedad": 0,
+    "contratooperacion": 0,
+    "pago": 0,
+    "citavisita": 0
+  },
+  "archivos": {
+    "qa-imagenes-propiedades": 0,
+    "qa-imagenes-usuarios": 0,
+    "qa-documentos-propiedades": 0,
+    "qa-configuraciones": 0
+  },
+  "residuos": 0,
+  "objetosRestantes": 0,
+  "manifiestos": []
+}

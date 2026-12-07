@@ -1,0 +1,31 @@
+{
+  "name": "legacy-prime-pruebas-bdd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "bdd:abrir": "node scripts/ejecutar.cjs abrir",
+    "bdd:admin": "node scripts/ejecutar.cjs admin",
+    "bdd:publica": "node scripts/ejecutar.cjs publica",
+    "bdd:todo": "node scripts/ejecutar.cjs todo",
+    "bdd:hallazgos": "node scripts/ejecutar.cjs hallazgos",
+    "bdd:limpiar": "node scripts/qa.cjs limpiar",
+    "bdd:auditar": "node scripts/qa.cjs auditar",
+    "bdd:instalar-binario": "node scripts/instalar-binario.cjs",
+    "bdd:verificar": "node scripts/verificar.cjs",
+    "bdd:qa:iniciar": "node scripts/infraestructura.cjs"
+  },
+  "devDependencies": {
+    "cypress": "16.4.0",
+    "@badeball/cypress-cucumber-preprocessor": "28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "2.2.8",
+    "esbuild": "0.28.2"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/e2e/step-definitions/**/*.js",
+    "omitFiltered": true,
+    "json": { "enabled": true, "output": "reportes/cucumber.json" },
+    "html": { "enabled": true, "output": "reportes/cucumber.html" },
+    "messages": { "enabled": true, "output": "reportes/cucumber.ndjson" }
+  }
+}

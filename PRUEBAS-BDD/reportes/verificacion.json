@@ -1,0 +1,301 @@
+{
+  "fecha": "2026-11-29T00:47:29.346Z",
+  "features": 30,
+  "escenarios": 111,
+  "definiciones": 80,
+  "errores": [],
+  "resultados": [
+    {
+      "archivo": "01_inicio_sesion.feature",
+      "escenarios": 6,
+      "tipos": [
+        "@positivo",
+        "@positivo",
+        "@positivo",
+        "@negativo",
+        "@negativo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "02_persistencia_sesion.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@positivo",
+        "@alternativo",
+        "@alternativo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "03_perfil.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@positivo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "04_roles.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@negativo",
+        "@negativo",
+        "@negativo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "05_empleados.feature",
+      "escenarios": 6,
+      "tipos": [
+        "@negativo",
+        "@negativo",
+        "@positivo",
+        "@alternativo",
+        "@negativo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "06_usuarios.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@negativo",
+        "@positivo",
+        "@positivo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "07_clientes.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@positivo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "08_propietarios.feature",
+      "escenarios": 5,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@negativo",
+        "@positivo",
+        "@alternativo"
+      ]
+    },
+    {
+      "archivo": "09_direcciones.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@positivo",
+        "@alternativo",
+        "@positivo",
+        "@alternativo"
+      ]
+    },
+    {
+      "archivo": "10_propiedades.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@positivo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "11_detalle_propiedad.feature",
+      "escenarios": 2,
+      "tipos": [
+        "@positivo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "12_imagenes.feature",
+      "escenarios": 6,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@alternativo",
+        "@negativo",
+        "@positivo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "13_documentos.feature",
+      "escenarios": 5,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@negativo",
+        "@negativo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "14_contratos.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@positivo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "15_pagos.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@positivo",
+        "@positivo",
+        "@alternativo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "16_programacion_visitas.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@negativo",
+        "@positivo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "17_estados_visitas.feature",
+      "escenarios": 2,
+      "tipos": [
+        "@positivo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "18_dashboard.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@positivo",
+        "@positivo",
+        "@alternativo"
+      ]
+    },
+    {
+      "archivo": "19_tipo_cambio.feature",
+      "escenarios": 2,
+      "tipos": [
+        "@positivo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "20_busquedas_filtros.feature",
+      "escenarios": 2,
+      "tipos": [
+        "@positivo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "21_inicio_publico.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@alternativo"
+      ]
+    },
+    {
+      "archivo": "22_equipo_visible.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "23_catalogo.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "24_filtros.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@positivo",
+        "@alternativo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "25_mapa.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@positivo",
+        "@positivo",
+        "@alternativo"
+      ]
+    },
+    {
+      "archivo": "26_detalle_publico.feature",
+      "escenarios": 5,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@negativo",
+        "@alternativo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "27_perfil_asesor.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@negativo"
+      ]
+    },
+    {
+      "archivo": "28_whatsapp.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "29_precios_tipo_cambio.feature",
+      "escenarios": 3,
+      "tipos": [
+        "@positivo",
+        "@negativo",
+        "@positivo"
+      ]
+    },
+    {
+      "archivo": "30_responsive.feature",
+      "escenarios": 4,
+      "tipos": [
+        "@positivo",
+        "@alternativo",
+        "@alternativo",
+        "@alternativo"
+      ]
+    }
+  ],
+  "alcance": "Validación estática Gherkin y correspondencia única de pasos; NO es ejecución funcional"
+}

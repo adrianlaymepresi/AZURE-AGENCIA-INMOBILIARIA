@@ -1,0 +1,302 @@
+.buscador-reportes,
+.panel-reportes,
+.tarjeta-reporte-resumen,
+.tarjeta-tipo-reporte,
+.tarjeta-reporte-propiedad {
+  border: 1px solid var(--color-borde);
+  border-radius: calc(var(--radio) * 3);
+  background: color-mix(in srgb, var(--color-superficie) 92%, var(--color-celeste));
+  box-shadow: 0 18px 45px var(--color-sombra);
+}
+
+.buscador-reportes {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(min(100%, 220px), 0.7fr) minmax(0, 1.3fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 1.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.buscador-reportes h3,
+.panel-reportes h3,
+.tarjeta-tipo-reporte h3,
+.tarjeta-reporte-propiedad h3 {
+  margin: 0.25rem 0 0;
+  color: var(--color-verde-profundo);
+}
+
+.buscador-reportes__campo {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid var(--color-borde);
+  border-radius: calc(var(--radio) * 2);
+  background: var(--color-fondo);
+  padding: 0 1rem;
+}
+
+.buscador-reportes__campo input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 1rem 0;
+  color: var(--color-texto);
+  font: inherit;
+}
+
+.reporte-etiqueta {
+  display: inline-flex;
+  color: var(--color-cafe);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.grid-reportes-resumen,
+.grid-reportes-tipos {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.grid-reportes-resumen {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.grid-reportes-tipos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.tarjeta-reporte-resumen {
+  min-width: 0;
+  display: flex;
+  gap: 1rem;
+  padding: 1.2rem;
+}
+
+.tarjeta-reporte-resumen__icono {
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  place-items: center;
+  border-radius: calc(var(--radio) * 2);
+  background: var(--color-verde-suave);
+  color: var(--color-verde-profundo);
+}
+
+.tarjeta-reporte-resumen span,
+.tarjeta-reporte-propiedad dt,
+.panel-reportes__cabecera span {
+  color: var(--color-texto-suave);
+}
+
+.tarjeta-reporte-resumen strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--color-verde-profundo);
+  font-size: clamp(1.35rem, 2vw, 2rem);
+}
+
+.tarjeta-reporte-resumen p,
+.tarjeta-tipo-reporte p,
+.tarjeta-reporte-propiedad p {
+  margin: 0.45rem 0 0;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta-tipo-reporte,
+.panel-reportes,
+.tarjeta-reporte-propiedad {
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+.panel-reportes {
+  margin-bottom: 1.25rem;
+}
+
+.panel-reportes__cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.grafico-reportes {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: calc(var(--radio) * 2);
+  background: linear-gradient(135deg, var(--color-celeste), var(--color-crema));
+  padding: 1rem;
+}
+
+.grafico-reportes__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 0.6rem;
+  color: var(--color-texto-suave);
+  font-weight: 800;
+}
+
+.grafico-reportes__leyenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.grafico-reportes__marca {
+  width: 1rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--color-verde-principal);
+}
+
+.grafico-reportes__marca--ganancia {
+  background: var(--color-cafe);
+}
+
+.grafico-reportes svg {
+  min-width: 640px;
+  width: 100%;
+  height: auto;
+}
+
+.grafico-reportes text {
+  fill: var(--color-cafe);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.grafico-reportes__eje {
+  stroke: color-mix(in srgb, var(--color-cafe) 40%, transparent);
+  stroke-width: 2;
+}
+
+.grafico-reportes__linea {
+  fill: none;
+  stroke: var(--color-verde-principal);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grafico-reportes__linea--ganancia {
+  stroke: var(--color-cafe);
+  stroke-dasharray: 10 8;
+}
+
+.grafico-reportes__punto {
+  fill: var(--color-crema);
+  stroke: var(--color-verde-profundo);
+  stroke-width: 4;
+}
+
+.grafico-reportes__punto--ganancia {
+  fill: var(--color-cafe-suave);
+  stroke: var(--color-cafe);
+}
+
+.lista-reportes-propiedades {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.tarjeta-reporte-propiedad {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.tarjeta-reporte-propiedad__metricas,
+.tarjeta-reporte-propiedad__detalle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 0.85rem;
+}
+
+.tarjeta-reporte-propiedad__metricas div,
+.tarjeta-reporte-propiedad__detalle div {
+  border-radius: calc(var(--radio) * 1.5);
+  background: var(--color-fondo);
+  padding: 0.85rem;
+}
+
+.tarjeta-reporte-propiedad__metricas span {
+  display: block;
+  color: var(--color-texto-suave);
+  font-size: 0.82rem;
+}
+
+.tarjeta-reporte-propiedad__metricas strong,
+.tarjeta-reporte-propiedad__detalle dd {
+  display: block;
+  margin: 0.25rem 0 0;
+  color: var(--color-verde-profundo);
+  font-weight: 900;
+}
+
+.tarjeta-reporte-propiedad__detalle {
+  margin: 0;
+}
+
+.tarjeta-reporte-propiedad__detalle dt,
+.tarjeta-reporte-propiedad__detalle dd {
+  margin-left: 0;
+}
+
+.tarjeta-reporte-propiedad__barra {
+  overflow: hidden;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--color-verde-suave);
+}
+
+.tarjeta-reporte-propiedad__barra span {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-verde-principal), var(--color-cafe));
+}
+
+.reportes-vacio {
+  border: 1px dashed var(--color-borde);
+  border-radius: calc(var(--radio) * 2);
+  padding: 1.2rem;
+  color: var(--color-texto-suave);
+  background: var(--color-fondo);
+}
+
+@media (max-width: 1180px) {
+  .grid-reportes-resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-reportes-tipos,
+  .tarjeta-reporte-propiedad__metricas,
+  .tarjeta-reporte-propiedad__detalle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .buscador-reportes,
+  .grid-reportes-resumen,
+  .grid-reportes-tipos,
+  .tarjeta-reporte-propiedad__metricas,
+  .tarjeta-reporte-propiedad__detalle {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-reportes__cabecera {
+    flex-direction: column;
+  }
+}

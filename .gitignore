@@ -1,0 +1,33 @@
+# LEGACY PRIME: incorporar a las reglas existentes si ya hay .gitignore raiz.
+**/node_modules/
+**/.next/
+**/.next-e2e/
+**/dist/
+**/coverage/
+**/test-results/
+**/playwright-report/
+**/blob-report/
+**/.env
+**/.env.*
+**/backend.env
+**/*.log
+**/*.pem
+**/*.key
+**/*.p12
+**/*.storageState.json
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/terraform.tfvars
+**/*.auto.tfvars
+**/*.auto.tfvars.json
+**/supabase/.temp/
+**/supabase/.branches/
+**/ansible-inventory.ini
+**/ansible-vars.json
+# No excluir terraform/.terraform.lock.hcl: versionarlo tras init.
+
+/.github/modernize/
+/WEBADMIN/USUARIOS.md
+/INSTRUCCIONES-CLAUDE.md

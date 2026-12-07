@@ -1,0 +1,329 @@
+.modal-base {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+
+.modal-fondo {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 59, 46, 0.42);
+}
+
+.modal-confirmacion {
+  width: min(100%, 460px);
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: 0 28px 70px rgba(0, 59, 46, 0.25);
+}
+
+.modal-confirmacion__icono {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radio);
+  color: var(--color-cafe);
+  background: var(--color-cafe-suave);
+}
+
+.modal-confirmacion h3,
+.modal-confirmacion p {
+  margin: 0;
+}
+
+.modal-confirmacion p {
+  margin-top: 8px;
+  color: var(--color-texto-suave);
+  line-height: 1.6;
+}
+
+.modal-confirmacion__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-errores-formulario {
+  width: min(100%, 560px);
+}
+
+.modal-aviso {
+  width: min(100%, 540px);
+}
+
+.modal-errores-formulario__contenido {
+  display: grid;
+  gap: 16px;
+}
+
+.modal-errores-formulario__resumen {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(180, 72, 72, 0.18);
+  border-radius: var(--radio);
+  background: rgba(248, 226, 226, 0.72);
+}
+
+.modal-errores-formulario__lista {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.modal-errores-formulario__lista li {
+  color: var(--color-texto);
+}
+
+.modal-errores-formulario__lista span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-verde-profundo);
+  font-weight: 800;
+}
+
+.modal-errores-formulario__lista p {
+  margin: 0;
+  color: var(--color-texto);
+}
+
+.modal-formulario {
+  width: min(100%, 920px);
+  max-height: calc(100vh - 36px);
+  display: grid;
+  gap: 16px;
+  overflow-y: auto;
+  padding: clamp(20px, 1.8vw, 28px);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: 0 28px 70px rgba(0, 59, 46, 0.25);
+}
+
+.modal-formulario--mapa-completo {
+  width: min(96vw, 1280px);
+  max-height: calc(100vh - 24px);
+}
+
+.modal-formulario__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modal-formulario h3,
+.modal-formulario p {
+  margin: 0;
+}
+
+.modal-formulario p {
+  margin-top: 6px;
+  color: var(--color-texto-suave);
+}
+
+.modal-formulario__cerrar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  color: var(--color-verde-profundo);
+  background: var(--color-celeste);
+  cursor: pointer;
+}
+
+.modal-formulario .formulario {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.selector-relacion {
+  display: grid;
+  gap: 14px;
+}
+
+.selector-relacion__resultados {
+  display: grid;
+  gap: 10px;
+}
+
+.selector-relacion__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie-secundaria);
+}
+
+.selector-relacion__item div {
+  display: grid;
+  gap: 4px;
+}
+
+.selector-relacion__item span {
+  color: var(--color-texto-suave);
+}
+
+.selector-relacion__item--alto {
+  align-items: start;
+}
+
+.selector-relacion__resumen {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  color: var(--color-texto);
+  background: var(--color-superficie-secundaria);
+}
+
+.selector-relacion__resumen strong {
+  color: var(--color-verde-profundo);
+  overflow-wrap: anywhere;
+}
+
+.selector-relacion__resumen span {
+  overflow-wrap: anywhere;
+}
+
+.selector-relacion__resumen--accion {
+  background: linear-gradient(135deg, rgba(225, 238, 228, 0.9), rgba(245, 239, 228, 0.95));
+}
+
+.detalle-registro {
+  display: grid;
+  gap: 16px;
+}
+
+.detalle-registro__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.detalle-registro__contenido {
+  display: grid;
+  gap: 14px;
+}
+
+.detalle-registro__seccion {
+  padding: 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie-secundaria);
+}
+
+.detalle-registro__seccion h4 {
+  margin: 0 0 12px;
+  color: var(--color-verde-profundo);
+  font-size: 1rem;
+}
+
+.detalle-registro__lista {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.detalle-registro__fila {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.detalle-registro__fila:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.detalle-registro__fila dt {
+  color: var(--color-verde-profundo);
+  font-weight: 800;
+}
+
+.detalle-registro__fila dd {
+  margin: 0;
+  color: var(--color-texto);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.perfil-modal {
+  display: grid;
+  gap: 16px;
+}
+
+.perfil-modal__resumen {
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.perfil-modal__identidad {
+  display: grid;
+  gap: 8px;
+}
+
+.perfil-modal__identidad h4 {
+  margin: 0;
+  color: var(--color-verde-profundo);
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+}
+
+.perfil-modal__identidad p {
+  margin: 0;
+}
+
+.perfil-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.perfil-modal__meta span {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--color-cafe);
+  background: var(--color-cafe-suave);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+@media (min-width: 1440px) {
+  .modal-formulario {
+    width: min(100%, 1040px);
+  }
+}
+
+@media (max-width: 640px) {
+  .perfil-modal__resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-registro__fila {
+    grid-template-columns: 1fr;
+  }
+}

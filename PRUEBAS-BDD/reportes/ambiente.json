@@ -1,0 +1,23 @@
+{
+  "fechaLocal": "2026-11-28",
+  "zonaHorariaOperativa": "America/La_Paz",
+  "ramaObservada": "dev",
+  "entornoHabitual": {
+    "webadmin": "localhost:3000",
+    "api": "localhost:3001/api",
+    "webpublica": "localhost:3002",
+    "supabaseEnConfiguracionOperativa": "proyecto externo",
+    "usoDuranteLaValidacion": "sin acceso desde la suite BDD"
+  },
+  "entornoBDD": {
+    "webadmin": "http://localhost:3100",
+    "api": "http://localhost:3101/api",
+    "nestInterno": "http://localhost:3111",
+    "webpublica": "http://localhost:3102",
+    "supabase": "http://127.0.0.1:55421",
+    "datos": "sintéticos con marcador por escenario",
+    "cypress": "16.4.0",
+    "cucumber": "28.0.1",
+    "node": "24.11.1"
+  }
+}

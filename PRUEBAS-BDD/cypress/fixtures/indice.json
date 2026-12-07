@@ -1,0 +1,1133 @@
+[
+  {
+    "hu": "HU-01",
+    "archivo": "01_inicio_sesion.feature",
+    "id": "HU01-01",
+    "titulo": "Acceso administrativo de broker",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen intento iniciar sesión como \"<rol>\" con contraseña \"correcta\"\nThen la ruta actual es \"/dashboard\"\nAnd existe una cookie de acceso protegida",
+    "ejemplos": [
+      "broker",
+      "secretaria",
+      "administrador"
+    ],
+    "ejemplo": "broker"
+  },
+  {
+    "hu": "HU-01",
+    "archivo": "01_inicio_sesion.feature",
+    "id": "HU01-01",
+    "titulo": "Acceso administrativo de secretaria",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen intento iniciar sesión como \"<rol>\" con contraseña \"correcta\"\nThen la ruta actual es \"/dashboard\"\nAnd existe una cookie de acceso protegida",
+    "ejemplos": [
+      "broker",
+      "secretaria",
+      "administrador"
+    ],
+    "ejemplo": "secretaria"
+  },
+  {
+    "hu": "HU-01",
+    "archivo": "01_inicio_sesion.feature",
+    "id": "HU01-01",
+    "titulo": "Acceso administrativo de administrador",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen intento iniciar sesión como \"<rol>\" con contraseña \"correcta\"\nThen la ruta actual es \"/dashboard\"\nAnd existe una cookie de acceso protegida",
+    "ejemplos": [
+      "broker",
+      "secretaria",
+      "administrador"
+    ],
+    "ejemplo": "administrador"
+  },
+  {
+    "hu": "HU-01",
+    "archivo": "01_inicio_sesion.feature",
+    "id": "HU01-02",
+    "titulo": "Contraseña incorrecta no crea sesión",
+    "tipo": "negativo",
+    "criterio": 3,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen intento iniciar sesión como \"secretaria\" con contraseña \"incorrecta\"\nThen veo el texto \"Usuario o contrasenia incorrectos\"\nAnd no existe una cookie de acceso",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-01",
+    "archivo": "01_inicio_sesion.feature",
+    "id": "HU01-03",
+    "titulo": "Un asesor no accede a WEBADMIN",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen intento iniciar sesión como \"asesor\" con contraseña \"correcta\"\nThen veo el texto \"Tu usuario no tiene acceso a la WEBADMIN\"\nAnd la ruta actual es \"/login\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-01",
+    "archivo": "01_inicio_sesion.feature",
+    "id": "HU01-04",
+    "titulo": "Ruta protegida sin sesión",
+    "tipo": "negativo",
+    "criterio": 4,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen intento abrir la ruta protegida \"/clientes\" sin sesión\nThen la ruta actual es \"/login\"\nAnd el botón \"Iniciar sesión\" es visible\nAnd no existe una cookie de acceso",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-02",
+    "archivo": "02_persistencia_sesion.feature",
+    "id": "HU02-01",
+    "titulo": "Recargar conserva la sesión",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen recargo la página\nThen la ruta actual es \"/dashboard\"\nAnd veo el texto \"{usuarios.broker.nombre_usuario}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-02",
+    "archivo": "02_persistencia_sesion.feature",
+    "id": "HU02-02",
+    "titulo": "La cookie de refresco recupera el acceso",
+    "tipo": "alternativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen elimino la cookie de acceso\nAnd abro la ruta administrativa \"/clientes\"\nThen la ruta actual es \"/clientes\"\nAnd existe una cookie de acceso protegida",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-02",
+    "archivo": "02_persistencia_sesion.feature",
+    "id": "HU02-03",
+    "titulo": "Cancelar el cierre conserva el acceso",
+    "tipo": "alternativo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen pulso el botón \"Cerrar sesión\"\nAnd pulso el botón del diálogo \"Cancelar\"\nAnd recargo la página\nThen la ruta actual es \"/dashboard\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-02",
+    "archivo": "02_persistencia_sesion.feature",
+    "id": "HU02-04",
+    "titulo": "Confirmar el cierre impide volver al panel",
+    "tipo": "positivo",
+    "criterio": 5,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen pulso el botón \"Cerrar sesión\"\nAnd pulso el botón del diálogo \"Continuar\"\nThen la ruta actual es \"/login\"\nAnd no existe una cookie de acceso\nWhen abro la ruta administrativa \"/clientes\"\nThen la ruta actual es \"/login\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-03",
+    "archivo": "03_perfil.feature",
+    "id": "HU03-01",
+    "titulo": "La identidad propia no expone credenciales",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"broker\"\nThen veo el texto \"{usuarios.broker.nombre_usuario}\"\nAnd el perfil no expone contraseña ni hash",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-03",
+    "archivo": "03_perfil.feature",
+    "id": "HU03-02",
+    "titulo": "Contraseña actual incorrecta conserva la cuenta",
+    "tipo": "negativo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen pulso el botón \"Cambiar contraseña\"\nAnd completo el campo \"Contraseña actual\" con \"Erronea#2026\"\nAnd completo el campo \"Nueva contraseña\" con \"NuevaPrueba#2027\"\nAnd completo el campo \"Confirmar nueva contraseña\" con \"NuevaPrueba#2027\"\nAnd envío el formulario para verificar el rechazo esperado\nThen la API rechaza la operación y la interfaz muestra el mensaje correspondiente\nAnd puedo corregir y cerrar el formulario sin recargar\nAnd el rechazo conserva todos los registros QA",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-03",
+    "archivo": "03_perfil.feature",
+    "id": "HU03-03",
+    "titulo": "Cambiar contraseña permite autenticarse con la nueva credencial",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen cambio mi contraseña por una nueva segura\nAnd inicio sesión con la nueva contraseña\nThen la ruta actual es \"/dashboard\"\nAnd existe una cookie de acceso protegida",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-03",
+    "archivo": "03_perfil.feature",
+    "id": "HU03-04",
+    "titulo": "Cargar y quitar la fotografía de una cuenta sintética",
+    "tipo": "positivo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen pulso el botón \"Editar informacion\"\nAnd adjunto un archivo \"png\"\nAnd pulso el botón del diálogo \"Guardar foto\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd pulso el botón \"Editar informacion\"\nThen el botón \"Reemplazar foto\" es visible\nWhen pulso el botón \"Quitar foto\"\nAnd pulso el botón del diálogo \"Quitar foto\"\nThen el diálogo se cierra\nWhen pulso el botón \"Editar informacion\"\nThen veo el texto \"Todavia no tienes una foto registrada\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-04",
+    "archivo": "04_roles.feature",
+    "id": "HU04-01",
+    "titulo": "Nombre de rol repetido no altera registros",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"administrador\"\nWhen abro la ruta administrativa \"/roles\"\nWhen pulso el botón \"Nuevo rol\"\nAnd completo el campo \"Nombre del rol\" con \"SECRETARIA\"\nAnd envío el formulario para verificar el rechazo esperado\nThen la API rechaza la operación y la interfaz muestra el mensaje correspondiente\nAnd puedo corregir y cerrar el formulario sin recargar\nAnd el rechazo conserva todos los registros QA",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-04",
+    "archivo": "04_roles.feature",
+    "id": "HU04-02",
+    "titulo": "broker no administra roles",
+    "tipo": "negativo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/roles\"\nThen veo el encabezado \"No tienes acceso a este apartado\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-04",
+    "archivo": "04_roles.feature",
+    "id": "HU04-03",
+    "titulo": "secretaria no administra roles",
+    "tipo": "negativo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/roles\"\nThen veo el encabezado \"No tienes acceso a este apartado\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-04",
+    "archivo": "04_roles.feature",
+    "id": "HU04-04",
+    "titulo": "Crear y desactivar un rol sintético",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"administrador\"\nWhen abro la ruta administrativa \"/roles\"\nWhen pulso el botón \"Nuevo rol\"\nAnd completo el campo \"Nombre del rol\" con \"ROL {marcador}\"\nAnd pulso el botón del diálogo \"Crear rol\"\nThen el diálogo se cierra\nWhen busco \"ROL {marcador}\" por \"\"\nAnd en la fila \"ROL {marcador}\" pulso \"Desactivar\"\nThen la fila \"ROL {marcador}\" contiene \"Activar\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-05",
+    "archivo": "05_empleados.feature",
+    "id": "HU05-01",
+    "titulo": "Empleado con identificación duplicada",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/empleados\"\nWhen pulso el botón \"Nuevo empleado\"\nAnd completo el campo \"CI empleado\" con \"{usuarios.broker.ci_empleado}\"\nAnd completo el campo \"Nombres\" con \"DUPLICADO {marcador}\"\nAnd completo el campo \"Apellidos\" con \"PRUEBA\"\nAnd completo el campo \"Correo\" con \"{marcador}@legacy-prime-qa.test\"\nAnd envío el formulario para verificar el rechazo esperado\nThen la API rechaza la operación y la interfaz muestra el mensaje correspondiente\nAnd puedo corregir y cerrar el formulario sin recargar\nAnd el rechazo conserva todos los registros QA",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-05",
+    "archivo": "05_empleados.feature",
+    "id": "HU05-02",
+    "titulo": "Secretaría no accede a empleados",
+    "tipo": "negativo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/empleados\"\nThen veo el encabezado \"No tienes acceso a este apartado\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-05",
+    "archivo": "05_empleados.feature",
+    "id": "HU05-03",
+    "titulo": "Crear empleado y comprobar persistencia",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/empleados\"\nWhen pulso el botón \"Nuevo empleado\"\nAnd completo el campo \"CI empleado\" con \"{ci}\"\nAnd completo el campo \"Nombres\" con \"LUCIA {marcador}\"\nAnd completo el campo \"Apellidos\" con \"ROJAS\"\nAnd completo el campo \"Correo\" con \"{marcador}@legacy-prime-qa.test\"\nAnd pulso el botón del diálogo \"Crear empleado\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd busco \"{ci}\" por \"CI\"\nThen hay una única fila con \"LUCIA {marcador} ROJAS\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-05",
+    "archivo": "05_empleados.feature",
+    "id": "HU05-04",
+    "titulo": "Archivar y reactivar mueve el registro entre filtros",
+    "tipo": "alternativo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/empleados\"\nWhen busco \"{usuarios.asesor.ci_empleado}\" por \"CI\"\nAnd en la fila \"{usuarios.asesor.ci_empleado}\" pulso \"Archivar\"\nAnd pulso el botón del diálogo \"Archivar\"\nThen el diálogo se cierra\nWhen selecciono \"Archivados\" en \"Mostrar\"\nAnd pulso el botón \"Buscar\"\nThen la fila \"{usuarios.asesor.ci_empleado}\" contiene \"Archivado\"\nWhen en la fila \"{usuarios.asesor.ci_empleado}\" pulso \"Reactivar\"\nAnd pulso el botón del diálogo \"Reactivar\"\nThen el diálogo se cierra\nWhen selecciono \"Activos\" en \"Mostrar\"\nAnd pulso el botón \"Buscar\"\nThen la fila \"{usuarios.asesor.ci_empleado}\" contiene \"Activo\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-05",
+    "archivo": "05_empleados.feature",
+    "id": "HU05-05",
+    "titulo": "El correo de empleado debe ser único aunque el CI sea distinto",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/empleados\"\nWhen pulso el botón \"Nuevo empleado\"\nAnd completo el campo \"CI empleado\" con \"{ci}\"\nAnd completo el campo \"Nombres\" con \"DUPLICADO {marcador}\"\nAnd completo el campo \"Apellidos\" con \"PRUEBA\"\nAnd completo el campo \"Correo\" con \"{usuarios.broker.correo}\"\nAnd envío el formulario para verificar el rechazo esperado\nThen la API rechaza la operación y la interfaz muestra el mensaje correspondiente\nAnd puedo corregir y cerrar el formulario sin recargar\nAnd el rechazo conserva todos los registros QA",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-05",
+    "archivo": "05_empleados.feature",
+    "id": "HU05-06",
+    "titulo": "El sistema impide eliminar a un empleado con usuario asociado",
+    "tipo": "negativo",
+    "criterio": 5,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/empleados\"\nWhen busco \"{usuarios.asesor.ci_empleado}\" por \"CI\"\nGiven registro la persistencia QA actual\nWhen en la fila \"{usuarios.asesor.ci_empleado}\" pulso \"Eliminar\"\nAnd pulso el botón del diálogo \"Eliminar\"\nThen veo el texto \"No se puede eliminar el empleado porque tiene usuarios vinculados\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-06",
+    "archivo": "06_usuarios.feature",
+    "id": "HU06-01",
+    "titulo": "Secretaría consulta sin crear usuarios",
+    "tipo": "negativo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/usuarios\"\nThen veo el encabezado \"Usuarios\"\nAnd el botón \"Nuevo usuario\" no está disponible",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-06",
+    "archivo": "06_usuarios.feature",
+    "id": "HU06-02",
+    "titulo": "Broker dispone del alta de usuario",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/usuarios\"\nWhen pulso el botón \"Nuevo usuario\"\nThen veo el texto \"Buscar empleado\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-06",
+    "archivo": "06_usuarios.feature",
+    "id": "HU06-03",
+    "titulo": "Crear usuario con la credencial inicial propuesta por el sistema",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/usuarios\"\nWhen pulso el botón \"Nuevo usuario\"\nAnd asigno el empleado QA sin usuario\nAnd selecciono \"SECRETARIO\" en \"Rol\"\nAnd presento el alta con la credencial ofrecida por el formulario\nThen la API acepta el alta desde el formulario\nAnd el usuario creado queda vinculado al empleado y al rol elegidos\nWhen inicio sesión con la credencial ofrecida por el formulario\nThen la ruta actual es \"/dashboard\"\nAnd existe una cookie de acceso protegida",
+    "etiqueta": "@hallazgo_conocido",
+    "hallazgoConocido": true,
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-06",
+    "archivo": "06_usuarios.feature",
+    "id": "HU06-04",
+    "titulo": "Una cuenta referenciada por propiedades no se puede eliminar",
+    "tipo": "negativo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/usuarios\"\nWhen busco \"{usuarios.asesor.ci_empleado}\" por \"\"\nGiven registro la persistencia QA actual\nWhen en la fila \"{usuarios.asesor.nombre_usuario}\" pulso \"Eliminar\"\nAnd pulso el botón del diálogo \"Eliminar\"\nThen veo el texto \"No se puede eliminar el usuario porque tiene informacion vinculada\"\nAnd la persistencia QA no cambia",
+    "etiqueta": "@usuario_vinculado",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-07",
+    "archivo": "07_clientes.feature",
+    "id": "HU07-01",
+    "titulo": "Crear, consultar, actualizar y eliminar cliente sin relaciones",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/clientes\"\nWhen pulso el botón \"Nuevo cliente\"\nAnd completo el campo \"CI cliente\" con \"{ci}\"\nAnd completo el campo \"Nombres\" con \"PERSONA {marcador}\"\nAnd completo el campo \"Apellidos\" con \"PRUEBA\"\nAnd pulso el botón del diálogo \"Crear cliente\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd busco \"{ci}\" por \"CI\"\nThen hay una única fila con \"PERSONA {marcador} PRUEBA\"\nWhen en la fila \"PERSONA {marcador} PRUEBA\" pulso \"Editar\"\nAnd completo el campo \"Apellidos\" con \"EDITADO\"\nAnd pulso el botón del diálogo \"Guardar cliente\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd busco \"{ci}\" por \"CI\"\nThen la fila \"PERSONA {marcador}\" contiene \"EDITADO\"\nWhen en la fila \"PERSONA {marcador}\" pulso \"Eliminar\"\nAnd pulso el botón del diálogo \"Eliminar\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd busco \"{ci}\" por \"CI\"\nThen no aparece el texto \"PERSONA {marcador}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-07",
+    "archivo": "07_clientes.feature",
+    "id": "HU07-02",
+    "titulo": "Duplicidad de CI de cliente",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/clientes\"\nWhen pulso el botón \"Nuevo cliente\"\nAnd completo el campo \"CI cliente\" con \"{clienteExistente.ci_cliente}\"\nAnd completo el campo \"Nombres\" con \"DUPLICADO {marcador}\"\nAnd completo el campo \"Apellidos\" con \"PRUEBA\"\nAnd envío el formulario para verificar el rechazo esperado\nThen la API rechaza la operación y la interfaz muestra el mensaje correspondiente\nAnd puedo corregir y cerrar el formulario sin recargar\nAnd el rechazo conserva todos los registros QA",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-07",
+    "archivo": "07_clientes.feature",
+    "id": "HU07-03",
+    "titulo": "Archivar y reactivar conserva la identidad del cliente",
+    "tipo": "positivo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/clientes\"\nWhen busco \"{clienteExistente.ci_cliente}\" por \"CI\"\nAnd en la fila \"CLIENTE {marcador}\" pulso \"Archivar\"\nAnd pulso el botón del diálogo \"Archivar\"\nAnd selecciono \"Archivados\" en \"Mostrar\"\nAnd pulso el botón \"Buscar\"\nThen la fila \"CLIENTE {marcador}\" contiene \"Archivado\"\nWhen en la fila \"CLIENTE {marcador}\" pulso \"Reactivar\"\nAnd pulso el botón del diálogo \"Reactivar\"\nAnd selecciono \"Activos\" en \"Mostrar\"\nAnd pulso el botón \"Buscar\"\nThen la fila \"CLIENTE {marcador}\" contiene \"Activo\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-07",
+    "archivo": "07_clientes.feature",
+    "id": "HU07-04",
+    "titulo": "No elimina cliente vinculado",
+    "tipo": "negativo",
+    "criterio": 5,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/clientes\"\nWhen busco \"{clienteExistente.ci_cliente}\" por \"CI\"\nGiven registro la persistencia QA actual\nWhen en la fila \"CLIENTE {marcador}\" pulso \"Eliminar\"\nAnd pulso el botón del diálogo \"Eliminar\"\nThen veo el texto \"No se puede eliminar el cliente porque tiene informacion vinculada\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-08",
+    "archivo": "08_propietarios.feature",
+    "id": "HU08-01",
+    "titulo": "Crear, consultar, actualizar y eliminar propietario sin relaciones",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/propietarios\"\nWhen pulso el botón \"Nuevo propietario\"\nAnd completo el campo \"CI propietario\" con \"{ci}\"\nAnd completo el campo \"Nombres\" con \"PERSONA {marcador}\"\nAnd completo el campo \"Apellidos\" con \"PRUEBA\"\nAnd pulso el botón del diálogo \"Crear propietario\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd busco \"{ci}\" por \"CI\"\nThen hay una única fila con \"PERSONA {marcador} PRUEBA\"\nWhen en la fila \"PERSONA {marcador} PRUEBA\" pulso \"Editar\"\nAnd completo el campo \"Apellidos\" con \"EDITADO\"\nAnd pulso el botón del diálogo \"Guardar propietario\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd busco \"{ci}\" por \"CI\"\nThen la fila \"PERSONA {marcador}\" contiene \"EDITADO\"\nWhen en la fila \"PERSONA {marcador}\" pulso \"Eliminar\"\nAnd pulso el botón del diálogo \"Eliminar\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd busco \"{ci}\" por \"CI\"\nThen no aparece el texto \"PERSONA {marcador}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-08",
+    "archivo": "08_propietarios.feature",
+    "id": "HU08-02",
+    "titulo": "Duplicidad de CI de propietario",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/propietarios\"\nWhen pulso el botón \"Nuevo propietario\"\nAnd completo el campo \"CI propietario\" con \"{propiedades.ventaCasa.propietario.ci_propietario}\"\nAnd completo el campo \"Nombres\" con \"DUPLICADO {marcador}\"\nAnd completo el campo \"Apellidos\" con \"PRUEBA\"\nAnd envío el formulario para verificar el rechazo esperado\nThen la API rechaza la operación y la interfaz muestra el mensaje correspondiente\nAnd puedo corregir y cerrar el formulario sin recargar\nAnd el rechazo conserva todos los registros QA",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-08",
+    "archivo": "08_propietarios.feature",
+    "id": "HU08-03",
+    "titulo": "No elimina propietario vinculado",
+    "tipo": "negativo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/propietarios\"\nWhen busco \"{propiedades.ventaCasa.propietario.ci_propietario}\" por \"CI\"\nGiven registro la persistencia QA actual\nWhen en la fila \"PROPIETARIO {marcador}\" pulso \"Eliminar\"\nAnd pulso el botón del diálogo \"Eliminar\"\nThen veo el texto \"No se puede eliminar el propietario porque tiene propiedades vinculadas\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-08",
+    "archivo": "08_propietarios.feature",
+    "id": "HU08-04",
+    "titulo": "Actualizar propietario y consultar el cambio",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/propietarios\"\nWhen busco \"{propiedades.ventaCasa.propietario.ci_propietario}\" por \"CI\"\nAnd en la fila \"PROPIETARIO {marcador}\" pulso \"Editar\"\nAnd completo el campo \"Apellidos\" con \"EDITADO\"\nAnd pulso el botón del diálogo \"Guardar propietario\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd busco \"{propiedades.ventaCasa.propietario.ci_propietario}\" por \"CI\"\nThen la fila \"PROPIETARIO {marcador}\" contiene \"EDITADO\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-08",
+    "archivo": "08_propietarios.feature",
+    "id": "HU08-05",
+    "titulo": "Archivar y reactivar mueve el registro entre filtros",
+    "tipo": "alternativo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/propietarios\"\nWhen busco \"{propiedades.ventaCasa.propietario.ci_propietario}\" por \"CI\"\nAnd en la fila \"{propiedades.ventaCasa.propietario.ci_propietario}\" pulso \"Archivar\"\nAnd pulso el botón del diálogo \"Archivar\"\nThen el diálogo se cierra\nWhen selecciono \"Archivados\" en \"Mostrar\"\nAnd pulso el botón \"Buscar\"\nThen la fila \"{propiedades.ventaCasa.propietario.ci_propietario}\" contiene \"Archivado\"\nWhen en la fila \"{propiedades.ventaCasa.propietario.ci_propietario}\" pulso \"Reactivar\"\nAnd pulso el botón del diálogo \"Reactivar\"\nThen el diálogo se cierra\nWhen selecciono \"Activos\" en \"Mostrar\"\nAnd pulso el botón \"Buscar\"\nThen la fila \"{propiedades.ventaCasa.propietario.ci_propietario}\" contiene \"Activo\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-09",
+    "archivo": "09_direcciones.feature",
+    "id": "HU09-01",
+    "titulo": "Consultar dirección vinculada a una propiedad QA",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/direcciones\"\nWhen busco \"{propiedades.ventaCasa.direccion.calle_direccion}\" por \"\"\nThen veo el texto \"{propiedades.ventaCasa.direccion.calle_direccion}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-09",
+    "archivo": "09_direcciones.feature",
+    "id": "HU09-02",
+    "titulo": "Formulario permite registrar una dirección",
+    "tipo": "alternativo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/direcciones\"\nWhen pulso el botón \"Nueva direccion\"\nThen veo el texto \"Crear direccion\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-09",
+    "archivo": "09_direcciones.feature",
+    "id": "HU09-03",
+    "titulo": "Registrar dirección mediante selección manual sin proveedor externo",
+    "tipo": "positivo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/direcciones\"\nWhen pulso el botón \"Nueva direccion\"\nAnd selecciono el punto manual del mapa\nAnd completo el campo \"Zona\" con \"ZONA {marcador}\"\nAnd completo el campo \"Calle o referencia\" con \"CALLE NUEVA {marcador}\"\nAnd pulso el botón del diálogo \"Crear direccion\"\nThen el diálogo se cierra\nWhen recargo la página\nAnd busco \"CALLE NUEVA {marcador}\" por \"\"\nThen veo el texto \"CALLE NUEVA {marcador}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-09",
+    "archivo": "09_direcciones.feature",
+    "id": "HU09-04",
+    "titulo": "Una dirección existente sin coordenadas se puede consultar",
+    "tipo": "alternativo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/direcciones\"\nWhen busco \"{propiedades.anticreticoSinCoordenadas.direccion.calle_direccion}\" por \"\"\nThen veo el texto \"{propiedades.anticreticoSinCoordenadas.direccion.calle_direccion}\"",
+    "etiqueta": "@direccion_sin_coordenadas @hallazgo_conocido",
+    "hallazgoConocido": true,
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-10",
+    "archivo": "10_propiedades.feature",
+    "id": "HU10-01",
+    "titulo": "Consultar información comercial de una propiedad",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades\"\nWhen busco \"{propiedades.ventaCasa.codigo_publico_propiedad}\" por \"Codigo publico\"\nWhen en la fila \"{propiedades.ventaCasa.codigo_publico_propiedad}\" pulso \"Ver info\"\nThen veo el texto \"{propiedades.ventaCasa.titulo_propiedad}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-10",
+    "archivo": "10_propiedades.feature",
+    "id": "HU10-02",
+    "titulo": "Porcentajes que exceden el máximo no persisten",
+    "tipo": "negativo",
+    "criterio": 5,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades\"\nWhen busco \"{propiedades.paraArchivos.codigo_publico_propiedad}\" por \"Codigo publico\"\nGiven registro la persistencia QA actual\nWhen en la fila \"{propiedades.paraArchivos.codigo_publico_propiedad}\" pulso \"Editar\"\nAnd completo el campo \"Porcentaje captacion\" con \"20\"\nAnd completo el campo \"Porcentaje colocacion\" con \"20\"\nAnd completo el campo \"Porcentaje ganancia empresa\" con \"30\"\nAnd pulso el botón del diálogo \"Guardar propiedad y seguir\"\nThen veo el texto \"no puede superar el 49%\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-10",
+    "archivo": "10_propiedades.feature",
+    "id": "HU10-03",
+    "titulo": "Cambiar la operación genera un código público nuevo",
+    "tipo": "positivo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades\"\nWhen busco \"{propiedades.paraArchivos.codigo_publico_propiedad}\" por \"Codigo publico\"\nWhen en la fila \"{propiedades.paraArchivos.codigo_publico_propiedad}\" pulso \"Editar\"\nAnd selecciono \"alquiler\" en \"Tipo de operacion\"\nAnd pulso el botón del diálogo \"Guardar propiedad y seguir\"\nAnd pulso el botón del diálogo \"Cambiar y regenerar codigo\"\nThen el campo \"Codigo publico actual\" empieza por \"ALQUILER-\"\nThen la propiedad QA \"paraArchivos\" tiene código público de \"alquiler\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-10",
+    "archivo": "10_propiedades.feature",
+    "id": "HU10-04",
+    "titulo": "Crear una propiedad desde una base genera un código y conserva sus vínculos",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades\"\nWhen pulso el botón \"Nueva propiedad\"\nAnd pulso el botón del diálogo \"Buscar propiedad base\"\nAnd completo el campo \"Codigo base\" con \"{propiedades.paraArchivos.codigo_publico_propiedad}\"\nAnd pulso el botón del diálogo \"Buscar base\"\nAnd en la tarjeta \"{propiedades.paraArchivos.codigo_publico_propiedad}\" pulso \"Copiar datos\"\nAnd completo el campo \"Titulo\" con \"Casa nueva {marcador}\"\nAnd pulso el botón del diálogo \"Crear propiedad y seguir\"\nThen el campo \"Codigo publico actual\" empieza por \"VENTA-\"\nWhen completo el campo \"Numero de dormitorios\" con \"1\"\nAnd completo el campo \"Numero de ambientes\" con \"2\"\nAnd pulso el botón del diálogo \"Crear detalle y finalizar\"\nThen el diálogo se cierra\nWhen busco \"Casa nueva {marcador}\" por \"Titulo\"\nThen la fila \"Casa nueva {marcador}\" contiene \"Disponible\"\nAnd el registro QA de \"propiedad\" con \"titulo_propiedad\" igual a \"Casa nueva {marcador}\" tiene \"id_propietario\" igual a \"{propiedades.paraArchivos.propietario.id_propietario}\"\nAnd el registro QA de \"propiedad\" con \"titulo_propiedad\" igual a \"Casa nueva {marcador}\" tiene \"id_direccion\" igual a \"{propiedades.paraArchivos.direccion.id_direccion}\"\nAnd el registro QA de \"propiedad\" con \"titulo_propiedad\" igual a \"Casa nueva {marcador}\" tiene \"id_usuario_colocador\" igual a \"{usuarios.asesor.id_usuario}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-11",
+    "archivo": "11_detalle_propiedad.feature",
+    "id": "HU11-01",
+    "titulo": "Guardar características de una propiedad",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades\"\nWhen busco \"{propiedades.paraArchivos.codigo_publico_propiedad}\" por \"Codigo publico\"\nWhen en la fila \"{propiedades.paraArchivos.codigo_publico_propiedad}\" pulso \"Editar\"\nAnd pulso el botón del diálogo \"Guardar propiedad y seguir\"\nAnd completo el campo \"Numero de dormitorios\" con \"2\"\nAnd completo el campo \"Numero de banos\" con \"1\"\nAnd completo el campo \"Numero de ambientes\" con \"5\"\nAnd guardo el formulario activo\nThen el diálogo se cierra\nAnd el registro QA de \"detallepropiedad\" con \"id_propiedad\" igual a \"{propiedades.paraArchivos.id_propiedad}\" tiene \"num_dormitorios\" igual a \"2\"\nAnd el registro QA de \"detallepropiedad\" con \"id_propiedad\" igual a \"{propiedades.paraArchivos.id_propiedad}\" tiene \"num_ambientes\" igual a \"5\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-11",
+    "archivo": "11_detalle_propiedad.feature",
+    "id": "HU11-02",
+    "titulo": "Dormitorios no pueden superar ambientes",
+    "tipo": "negativo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades\"\nWhen busco \"{propiedades.alquilerDepto.codigo_publico_propiedad}\" por \"Codigo publico\"\nWhen en la fila \"{propiedades.alquilerDepto.codigo_publico_propiedad}\" pulso \"Editar\"\nAnd pulso el botón del diálogo \"Guardar propiedad y seguir\"\nAnd completo el campo \"Numero de dormitorios\" con \"6\"\nAnd completo el campo \"Numero de ambientes\" con \"3\"\nAnd envío el formulario para verificar el rechazo esperado\nThen la API rechaza la operación y la interfaz muestra el mensaje correspondiente\nAnd puedo corregir y cerrar el formulario sin recargar\nAnd el rechazo conserva todos los registros QA",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-12",
+    "archivo": "12_imagenes.feature",
+    "id": "HU12-01",
+    "titulo": "Primera imagen queda como portada",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.paraArchivos.id_propiedad}/imagenes\"\nWhen pulso el botón \"Nueva imagen\"\nAnd adjunto un archivo \"png\"\nAnd completo el campo \"Descripcion de la imagen\" con \"FACHADA {marcador}\"\nAnd pulso el botón del diálogo \"Subir imagen\"\nThen el diálogo se cierra\nWhen recargo la página\nThen veo el texto \"Portada principal\"\nAnd veo el texto \"FACHADA {marcador}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-12",
+    "archivo": "12_imagenes.feature",
+    "id": "HU12-02",
+    "titulo": "GIF rechazado sin guardar imagen",
+    "tipo": "negativo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.paraArchivos.id_propiedad}/imagenes\"\nGiven registro la persistencia QA actual\nWhen pulso el botón \"Nueva imagen\"\nAnd adjunto un archivo \"gif\"\nAnd pulso el botón del diálogo \"Subir imagen\"\nThen veo el texto \"JPG, PNG, WEBP o AVIF\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-12",
+    "archivo": "12_imagenes.feature",
+    "id": "HU12-03",
+    "titulo": "Cambiar la portada deja una única imagen principal",
+    "tipo": "alternativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.ventaCasa.id_propiedad}/imagenes\"\nWhen marco la imagen \"Imagen 2 de VENTACASA\" como portada\nAnd pulso el botón del diálogo \"Cambiar portada\"\nThen el diálogo se cierra\nAnd solo la imagen \"Imagen 2 de VENTACASA\" es portada de la propiedad QA \"ventaCasa\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-12",
+    "archivo": "12_imagenes.feature",
+    "id": "HU12-04",
+    "titulo": "La galería rechaza una imagen que supera 300 KB",
+    "tipo": "negativo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.paraArchivos.id_propiedad}/imagenes\"\nGiven registro la persistencia QA actual\nWhen pulso el botón \"Nueva imagen\"\nAnd adjunto un archivo \"png mayor al límite\"\nAnd pulso el botón del diálogo \"Subir imagen\"\nThen veo el texto \"La imagen supera el limite de 300 KB permitido\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-12",
+    "archivo": "12_imagenes.feature",
+    "id": "HU12-05",
+    "titulo": "Reordenar imágenes secundarias conserva la portada",
+    "tipo": "positivo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.ventaCasa.id_propiedad}/imagenes\"\nWhen en la tarjeta \"Imagen 3 de VENTACASA\" pulso \"Subir\"\nAnd pulso el botón del diálogo \"Cambiar posicion\"\nThen el diálogo se cierra\nAnd el registro QA de \"imagenpropiedad\" con \"descripcion_imagen\" igual a \"Imagen 3 de VENTACASA\" tiene \"orden_imagen\" igual a \"1\"\nAnd solo la imagen \"Imagen 1 de VENTACASA\" es portada de la propiedad QA \"ventaCasa\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-12",
+    "archivo": "12_imagenes.feature",
+    "id": "HU12-06",
+    "titulo": "Eliminar una imagen secundaria retira su objeto de Storage",
+    "tipo": "positivo",
+    "criterio": 5,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.ventaCasa.id_propiedad}/imagenes\"\nGiven registro el objeto de \"imagenpropiedad\" identificado por \"Imagen 3 de VENTACASA\"\nWhen en la tarjeta \"Imagen 3 de VENTACASA\" pulso \"Eliminar\"\nAnd pulso el botón del diálogo \"Eliminar\"\nThen el diálogo se cierra\nWhen recargo la página\nThen veo el texto \"Portada principal\"\nAnd no aparece el texto \"Imagen 3 de VENTACASA\"\nAnd el objeto registrado ya no existe en Storage",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-13",
+    "archivo": "13_documentos.feature",
+    "id": "HU13-01",
+    "titulo": "Cargar documento PDF en una propiedad",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.paraArchivos.id_propiedad}/documentos\"\nWhen pulso el botón \"Nuevo documento\"\nAnd adjunto un archivo \"pdf\"\nAnd completo el campo \"Nombre del documento\" con \"TITULO {marcador}\"\nAnd selecciono \"titulo\" en \"Tipo de documento\"\nAnd pulso el botón del diálogo \"Subir documento\"\nThen el diálogo se cierra\nWhen recargo la página\nThen veo el texto \"TITULO {marcador}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-13",
+    "archivo": "13_documentos.feature",
+    "id": "HU13-02",
+    "titulo": "No permite documento sin archivo",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.paraArchivos.id_propiedad}/documentos\"\nGiven registro la persistencia QA actual\nWhen pulso el botón \"Nuevo documento\"\nAnd completo el campo \"Nombre del documento\" con \"TITULO {marcador}\"\nAnd pulso el botón del diálogo \"Subir documento\"\nThen veo el texto \"Debes seleccionar un documento antes de continuar\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-13",
+    "archivo": "13_documentos.feature",
+    "id": "HU13-03",
+    "titulo": "Archivo ejecutable rechazado sin alterar los documentos",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.paraArchivos.id_propiedad}/documentos\"\nGiven registro la persistencia QA actual\nWhen pulso el botón \"Nuevo documento\"\nAnd adjunto un archivo \"exe\"\nAnd pulso el botón del diálogo \"Subir documento\"\nThen veo el texto \"Solo se permiten archivos PDF, DOC, DOCX, XLS o XLSX\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-13",
+    "archivo": "13_documentos.feature",
+    "id": "HU13-04",
+    "titulo": "El documento que supera 5 MB se rechaza sin crear registros",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.paraArchivos.id_propiedad}/documentos\"\nGiven registro la persistencia QA actual\nWhen pulso el botón \"Nuevo documento\"\nAnd adjunto un archivo \"pdf mayor al límite\"\nAnd pulso el botón del diálogo \"Subir documento\"\nThen veo el texto \"El documento supera el limite de 5 MB permitido\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-13",
+    "archivo": "13_documentos.feature",
+    "id": "HU13-05",
+    "titulo": "Editar, descargar y eliminar un documento de propiedad",
+    "tipo": "positivo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/propiedades/{propiedades.paraArchivos.id_propiedad}/documentos\"\nWhen pulso el botón \"Nuevo documento\"\nAnd adjunto un archivo \"pdf\"\nAnd completo el campo \"Nombre del documento\" con \"Titulo {marcador}\"\nAnd selecciono \"titulo\" en \"Tipo de documento\"\nAnd pulso el botón del diálogo \"Subir documento\"\nThen el diálogo se cierra\nWhen en la tarjeta \"Titulo {marcador}\" pulso \"Editar\"\nAnd completo el campo \"Observaciones del documento\" con \"Texto actualizado\"\nAnd pulso el botón del diálogo \"Guardar documento\"\nThen el diálogo se cierra\nWhen recargo la página\nThen veo el texto \"Texto actualizado\"\nWhen descargo el documento QA \"Titulo {marcador}\"\nThen el archivo responde mediante una URL temporal de Storage QA\nGiven registro el objeto de \"documentopropiedad\" identificado por \"Titulo {marcador}\"\nWhen en la tarjeta \"Titulo {marcador}\" pulso \"Eliminar\"\nAnd pulso el botón del diálogo \"Eliminar\"\nThen el diálogo se cierra\nWhen recargo la página\nThen no aparece el texto \"Titulo {marcador}\"\nAnd el objeto registrado ya no existe en Storage",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-14",
+    "archivo": "14_contratos.feature",
+    "id": "HU14-01",
+    "titulo": "Consultar contrato operativo existente",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/pagos\"\nWhen busco \"{propiedades.paraContrato.codigo_publico_propiedad}\" por \"\"\nThen la fila \"{propiedades.paraContrato.codigo_publico_propiedad}\" contiene \"Vigente\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-14",
+    "archivo": "14_contratos.feature",
+    "id": "HU14-02",
+    "titulo": "Una propiedad contratada no se ofrece nuevamente",
+    "tipo": "negativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/pagos\"\nGiven registro la persistencia QA actual\nWhen pulso el botón \"Nuevo contrato\"\nAnd pulso el botón del diálogo \"Asignar propiedad\"\nAnd completo el campo \"Buscar propiedad\" con \"{propiedades.paraContrato.codigo_publico_propiedad}\"\nAnd pulso el botón del diálogo \"Buscar\"\nThen veo el texto \"No se encontraron propiedades disponibles\"\nAnd la persistencia QA no cambia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-14",
+    "archivo": "14_contratos.feature",
+    "id": "HU14-03",
+    "titulo": "Crear contrato de contado y pasar la propiedad a vendida",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/pagos\"\nWhen pulso el botón \"Nuevo contrato\"\nAnd asigno al contrato la propiedad QA \"sinTelefono\"\nAnd asigno al contrato el cliente QA\nAnd completo el campo \"Precio de cierre\" con \"29500\"\nAnd pulso el botón del diálogo \"Crear contrato\"\nThen el diálogo se cierra\nWhen busco \"{propiedades.sinTelefono.codigo_publico_propiedad}\" por \"\"\nThen la fila \"{propiedades.sinTelefono.codigo_publico_propiedad}\" contiene \"Vigente\"\nAnd el registro QA de \"propiedad\" con \"id_propiedad\" igual a \"{propiedades.sinTelefono.id_propiedad}\" tiene \"estado_propiedad\" igual a \"vendida\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-14",
+    "archivo": "14_contratos.feature",
+    "id": "HU14-04",
+    "titulo": "Eliminar un contrato sin pagos devuelve la propiedad a disponible",
+    "tipo": "positivo",
+    "criterio": 5,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/pagos\"\nWhen busco \"{propiedades.paraContrato.codigo_publico_propiedad}\" por \"\"\nAnd en la fila \"{propiedades.paraContrato.codigo_publico_propiedad}\" pulso \"Eliminar\"\nAnd pulso el botón del diálogo \"Eliminar contrato\"\nThen el diálogo se cierra\nAnd no aparece el texto \"{propiedades.paraContrato.codigo_publico_propiedad}\"\nAnd el registro QA de \"propiedad\" con \"id_propiedad\" igual a \"{propiedades.paraContrato.id_propiedad}\" tiene \"estado_propiedad\" igual a \"disponible\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-15",
+    "archivo": "15_pagos.feature",
+    "id": "HU15-01",
+    "titulo": "Consultar el cronograma de contado",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/pagos/{contratoVigente.id_contrato_operacion}\"\nThen veo el encabezado \"Pagos de {propiedades.paraContrato.codigo_publico_propiedad}\"\nAnd veo el texto \"Pagar\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-15",
+    "archivo": "15_pagos.feature",
+    "id": "HU15-02",
+    "titulo": "Pago de la cuota habilitada persiste",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/pagos/{contratoVigente.id_contrato_operacion}\"\nWhen pulso el botón \"Pagar\"\nAnd completo el campo \"Observaciones del pago\" con \"PAGO {marcador}\"\nAnd pulso el botón del diálogo \"Confirmar pago\"\nThen el diálogo se cierra\nWhen recargo la página\nThen la fila \"PAGO {marcador}\" contiene \"Pagado\"\nAnd el registro QA de \"contratooperacion\" con \"id_contrato_operacion\" igual a \"{contratoVigente.id_contrato_operacion}\" tiene \"estado_contrato\" igual a \"cerrado\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-15",
+    "archivo": "15_pagos.feature",
+    "id": "HU15-03",
+    "titulo": "Anular el pago del día devuelve la cuota a pendiente",
+    "tipo": "alternativo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/pagos/{contratoVigente.id_contrato_operacion}\"\nWhen pulso el botón \"Pagar\"\nAnd completo el campo \"Observaciones del pago\" con \"PAGO {marcador}\"\nAnd pulso el botón del diálogo \"Confirmar pago\"\nThen el diálogo se cierra\nWhen en la fila \"PAGO {marcador}\" pulso \"Anular\"\nAnd pulso el botón del diálogo \"Anular pago\"\nAnd recargo la página\nThen la fila \"PAGO {marcador}\" contiene \"Anulado\"\nAnd el botón \"Pagar\" es visible",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-15",
+    "archivo": "15_pagos.feature",
+    "id": "HU15-04",
+    "titulo": "El cronograma habilita solo la siguiente cuota pendiente",
+    "tipo": "negativo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/pagos/{contratoVigente.id_contrato_operacion}\"\nThen solo se puede pagar la cuota 1 de 12",
+    "etiqueta": "@contrato_en_cuotas",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-16",
+    "archivo": "16_programacion_visitas.feature",
+    "id": "HU16-01",
+    "titulo": "No ofrece horarios sin las asignaciones necesarias",
+    "tipo": "negativo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/visitas\"\nWhen pulso el botón \"Nueva cita\"\nThen el campo \"Hora de inicio\" está deshabilitado",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-16",
+    "archivo": "16_programacion_visitas.feature",
+    "id": "HU16-02",
+    "titulo": "Registrar visita anónima en un horario disponible",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/visitas\"\nWhen preparo una cita anónima para dentro de cuatro días\nAnd pulso el botón del diálogo \"Crear cita\"\nThen el diálogo se cierra\nWhen busco \"{fechaNueva}\" por \"\"\nThen hay una única fila con \"{propiedades.paraVisita.codigo_publico_propiedad}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-16",
+    "archivo": "16_programacion_visitas.feature",
+    "id": "HU16-03",
+    "titulo": "El calendario bloquea una cita para el día en curso",
+    "tipo": "negativo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/visitas\"\nWhen pulso el botón \"Nueva cita\"\nThen el calendario exige una fecha posterior a hoy en Bolivia",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-17",
+    "archivo": "17_estados_visitas.feature",
+    "id": "HU17-01",
+    "titulo": "Confirmar visita pendiente antes de su inicio",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nGiven que existe una visita futura pendiente QA\nWhen abro la ruta administrativa \"/visitas\"\nAnd busco \"{visita.fecha}\" por \"\"\nAnd en la fila \"{propiedades.paraVisita.codigo_publico_propiedad}\" pulso \"Confirmar\"\nAnd pulso el botón del diálogo \"Confirmar cita\"\nThen la fila \"{propiedades.paraVisita.codigo_publico_propiedad}\" contiene \"Confirmada\"\nWhen recargo la página\nAnd busco \"{visita.fecha}\" por \"\"\nThen la fila \"{propiedades.paraVisita.codigo_publico_propiedad}\" contiene \"Confirmada\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-17",
+    "archivo": "17_estados_visitas.feature",
+    "id": "HU17-02",
+    "titulo": "Cancelar conserva la visita archivada",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nGiven que existe una visita futura pendiente QA\nWhen abro la ruta administrativa \"/visitas\"\nAnd busco \"{visita.fecha}\" por \"\"\nAnd en la fila \"{propiedades.paraVisita.codigo_publico_propiedad}\" pulso \"Cancelar\"\nAnd pulso el botón del diálogo \"Cancelar cita\"\nAnd selecciono \"todos\" en \"Mostrar\"\nAnd pulso el botón \"Buscar\"\nThen la fila \"{propiedades.paraVisita.codigo_publico_propiedad}\" contiene \"Cancelada\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-18",
+    "archivo": "18_dashboard.feature",
+    "id": "HU18-01",
+    "titulo": "El panel presenta las secciones operativas",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nThen veo el encabezado \"Visitas programadas para hoy\"\nAnd veo el encabezado \"Lo que aun queda por atender hoy\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-18",
+    "archivo": "18_dashboard.feature",
+    "id": "HU18-02",
+    "titulo": "Una visita de la fecha operativa aparece bajo su asesor",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que existe una visita QA para hoy en Bolivia\nAnd que inicio sesión como \"secretaria\"\nThen veo el texto \"{propiedades.paraVisita.codigo_publico_propiedad}\"\nAnd veo el texto \"CLIENTE ANONIMO\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-18",
+    "archivo": "18_dashboard.feature",
+    "id": "HU18-03",
+    "titulo": "Sin citas en la fecha de La Paz se muestra el estado vacío",
+    "tipo": "alternativo",
+    "criterio": 2,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nThen veo el texto \"No hay visitas registradas para hoy\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-19",
+    "archivo": "19_tipo_cambio.feature",
+    "id": "HU19-01",
+    "titulo": "Editar y recuperar el tipo de cambio",
+    "tipo": "positivo",
+    "criterio": 3,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/configuraciones\"\nWhen pulso el botón \"Editar\"\nAnd completo el campo \"Valor actual\" con \"6.97\"\nAnd pulso el botón del diálogo \"Guardar tipo de cambio\"\nThen el diálogo se cierra\nWhen recargo la página\nThen veo el texto \"Valor actual: 6.97\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-19",
+    "archivo": "19_tipo_cambio.feature",
+    "id": "HU19-02",
+    "titulo": "Tipo de cambio cero es rechazado",
+    "tipo": "negativo",
+    "criterio": 4,
+    "pasos": "Given que inicio sesión como \"broker\"\nWhen abro la ruta administrativa \"/configuraciones\"\nWhen pulso el botón \"Editar\"\nAnd completo el campo \"Valor actual\" con \"0\"\nAnd pulso el botón del diálogo \"Guardar tipo de cambio\"\nThen veo el texto \"El tipo de cambio debe ser un numero mayor a cero\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-20",
+    "archivo": "20_busquedas_filtros.feature",
+    "id": "HU20-01",
+    "titulo": "La búsqueda por código devuelve una única propiedad",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/propiedades\"\nWhen busco \"{propiedades.ventaCasa.codigo_publico_propiedad}\" por \"Codigo publico\"\nThen hay una única fila con \"{propiedades.ventaCasa.codigo_publico_propiedad}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-20",
+    "archivo": "20_busquedas_filtros.feature",
+    "id": "HU20-02",
+    "titulo": "Una búsqueda inexistente no devuelve propiedades QA",
+    "tipo": "negativo",
+    "criterio": 1,
+    "pasos": "Given que inicio sesión como \"secretaria\"\nWhen abro la ruta administrativa \"/propiedades\"\nWhen busco \"INEXISTENTE{marcador}\" por \"Codigo publico\"\nThen no aparece el texto \"{propiedades.ventaCasa.titulo_propiedad}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-21",
+    "archivo": "21_inicio_publico.feature",
+    "id": "HU21-01",
+    "titulo": "Inicio presenta gerencia y asesores",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/\"\nThen veo el encabezado \"Nuestro equipo\"\nAnd veo el encabezado \"Asesores inmobiliarios\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-21",
+    "archivo": "21_inicio_publico.feature",
+    "id": "HU21-02",
+    "titulo": "Administrador no aparece en el equipo público",
+    "tipo": "negativo",
+    "criterio": 3,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/\"\nThen no aparece el texto \"{usuarios.administrador.nombre_completo}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-21",
+    "archivo": "21_inicio_publico.feature",
+    "id": "HU21-03",
+    "titulo": "El asesor sin foto se identifica con sus iniciales",
+    "tipo": "alternativo",
+    "criterio": 4,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/\"\nThen el asesor QA sin foto muestra sus iniciales",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-22",
+    "archivo": "22_equipo_visible.feature",
+    "id": "HU22-01",
+    "titulo": "Broker y asesor activos aparecen en el equipo",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/\"\nThen veo el texto \"{usuarios.broker.nombre_completo}\"\nAnd veo el texto \"{usuarios.asesor.nombre_completo}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-22",
+    "archivo": "22_equipo_visible.feature",
+    "id": "HU22-02",
+    "titulo": "Asesor inactivo no aparece públicamente",
+    "tipo": "negativo",
+    "criterio": 5,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/\"\nThen no aparece el texto \"{usuarios.asesorInactivo.nombre_completo}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-22",
+    "archivo": "22_equipo_visible.feature",
+    "id": "HU22-03",
+    "titulo": "Abrir un perfil desde la tarjeta del equipo",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/\"\nWhen sigo el enlace del asesor QA en el equipo\nThen la ruta actual es \"/asesores/{usuarios.asesor.nombre_usuario}\"\nAnd veo el encabezado \"{usuarios.asesor.nombre_completo}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-23",
+    "archivo": "23_catalogo.feature",
+    "id": "HU23-01",
+    "titulo": "El catálogo respeta todas las exclusiones públicas",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades?busqueda={marcador}\"\nThen el catálogo muestra solo las propiedades públicas QA",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-23",
+    "archivo": "23_catalogo.feature",
+    "id": "HU23-02",
+    "titulo": "Búsqueda sin coincidencias presenta estado vacío",
+    "tipo": "negativo",
+    "criterio": 5,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades?busqueda=INEXISTENTE{marcador}\"\nThen veo el encabezado \"Sin resultados\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-23",
+    "archivo": "23_catalogo.feature",
+    "id": "HU23-03",
+    "titulo": "Cada tarjeta muestra portada o alternativa según la propiedad",
+    "tipo": "positivo",
+    "criterio": 3,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades?busqueda={marcador}\"\nThen la tarjeta de la propiedad QA \"ventaCasa\" muestra la portada\nAnd la tarjeta de la propiedad QA \"alquilerDepto\" muestra la alternativa sin foto",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-24",
+    "archivo": "24_filtros.feature",
+    "id": "HU24-01",
+    "titulo": "Filtros comerciales combinados conservan sus valores",
+    "tipo": "positivo",
+    "criterio": 4,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades?busqueda={marcador}\"\nWhen selecciono \"venta\" en \"Operacion\"\nAnd completo el campo \"Precio min.\" con \"150000\"\nAnd completo el campo \"Dormitorios\" con \"4\"\nAnd marco la casilla \"Piscina\"\nAnd pulso el botón \"Filtrar\"\nThen veo el encabezado \"{propiedades.ventaCasa.titulo_propiedad}\"\nAnd no aparece el texto \"{propiedades.alquilerDepto.titulo_propiedad}\"\nAnd el campo \"Operacion\" conserva \"venta\"\nAnd el campo \"Precio min.\" conserva \"150000\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-24",
+    "archivo": "24_filtros.feature",
+    "id": "HU24-02",
+    "titulo": "Limpiar elimina los filtros previos",
+    "tipo": "alternativo",
+    "criterio": 5,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades?busqueda={marcador}&departamento=COCHABAMBA\"\nWhen pulso el enlace \"Limpiar\"\nThen la ruta actual es \"/propiedades\"\nAnd el campo \"Buscar\" conserva \"\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-24",
+    "archivo": "24_filtros.feature",
+    "id": "HU24-03",
+    "titulo": "El filtro de texto identifica una propiedad por su código",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades\"\nWhen completo el campo \"Buscar\" con \"{propiedades.ventaCasa.codigo_publico_propiedad}\"\nAnd pulso el botón \"Filtrar\"\nThen veo el encabezado \"{propiedades.ventaCasa.titulo_propiedad}\"\nAnd no aparece el texto \"{propiedades.alquilerDepto.titulo_propiedad}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-25",
+    "archivo": "25_mapa.feature",
+    "id": "HU25-01",
+    "titulo": "Mapa excluye propiedades sin coordenadas",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/mapa?busqueda={marcador}\"\nThen veo el encabezado \"Mapa de propiedades\"\nAnd hay 5 marcadores de propiedades",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-25",
+    "archivo": "25_mapa.feature",
+    "id": "HU25-02",
+    "titulo": "Marcador filtrado navega a su propiedad",
+    "tipo": "positivo",
+    "criterio": 4,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/mapa?busqueda={marcador}&departamento=COCHABAMBA\"\nThen hay 1 marcadores de propiedades\nWhen pulso el único marcador del mapa\nThen la ruta actual es \"/propiedades/{propiedades.alquilerDepto.codigo_publico_propiedad}\"\nAnd veo el encabezado \"{propiedades.alquilerDepto.titulo_propiedad}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-25",
+    "archivo": "25_mapa.feature",
+    "id": "HU25-03",
+    "titulo": "Los filtros sin coordenadas tienen un estado vacío",
+    "tipo": "alternativo",
+    "criterio": 5,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/mapa?busqueda={propiedades.anticreticoSinCoordenadas.codigo_publico_propiedad}\"\nThen veo el texto \"No hay propiedades con coordenadas para esos filtros\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-26",
+    "archivo": "26_detalle_publico.feature",
+    "id": "HU26-01",
+    "titulo": "Detalle presenta descripción y características",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/{propiedades.ventaCasa.codigo_publico_propiedad}\"\nThen veo el encabezado \"{propiedades.ventaCasa.titulo_propiedad}\"\nAnd veo el encabezado \"Descripcion\"\nAnd veo el encabezado \"Caracteristicas\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-26",
+    "archivo": "26_detalle_publico.feature",
+    "id": "HU26-02",
+    "titulo": "Propiedad archivada no es pública",
+    "tipo": "negativo",
+    "criterio": 6,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/{propiedades.archivada.codigo_publico_propiedad}\"\nThen veo el encabezado \"Contenido no disponible\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-26",
+    "archivo": "26_detalle_publico.feature",
+    "id": "HU26-03",
+    "titulo": "Propiedad vendida no es pública",
+    "tipo": "negativo",
+    "criterio": 6,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/{propiedades.vendida.codigo_publico_propiedad}\"\nThen veo el encabezado \"Contenido no disponible\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-26",
+    "archivo": "26_detalle_publico.feature",
+    "id": "HU26-04",
+    "titulo": "El detalle sin imágenes mantiene la dirección textual",
+    "tipo": "alternativo",
+    "criterio": 3,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/{propiedades.anticreticoSinCoordenadas.codigo_publico_propiedad}\"\nThen veo el texto \"Imagenes disponibles pronto\"\nAnd veo el texto \"{propiedades.anticreticoSinCoordenadas.direccion.calle_direccion}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-26",
+    "archivo": "26_detalle_publico.feature",
+    "id": "HU26-05",
+    "titulo": "La galería permite ampliar la portada",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/{propiedades.ventaCasa.codigo_publico_propiedad}\"\nThen veo la imagen \"Imagen 1 de VENTACASA\"\nWhen pulso el botón \"Ampliar\"\nThen la galería está ampliada",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-27",
+    "archivo": "27_perfil_asesor.feature",
+    "id": "HU27-01",
+    "titulo": "Perfil muestra al asesor y sus propiedades",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/asesores/{usuarios.asesor.nombre_usuario}\"\nThen veo el encabezado \"{usuarios.asesor.nombre_completo}\"\nAnd veo el encabezado \"Propiedades asignadas\"\nAnd veo el texto \"{propiedades.ventaCasa.titulo_propiedad}\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-27",
+    "archivo": "27_perfil_asesor.feature",
+    "id": "HU27-02",
+    "titulo": "Perfil de asesorInactivo no disponible",
+    "tipo": "negativo",
+    "criterio": 4,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/asesores/{usuarios.asesorInactivo.nombre_usuario}\"\nThen veo el encabezado \"Contenido no disponible\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-27",
+    "archivo": "27_perfil_asesor.feature",
+    "id": "HU27-03",
+    "titulo": "Perfil de administrador no disponible",
+    "tipo": "negativo",
+    "criterio": 4,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/asesores/{usuarios.administrador.nombre_usuario}\"\nThen veo el encabezado \"Contenido no disponible\"",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-28",
+    "archivo": "28_whatsapp.feature",
+    "id": "HU28-01",
+    "titulo": "Enlace contextual sin enviar mensajes",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/{propiedades.ventaCasa.codigo_publico_propiedad}\"\nThen el enlace WhatsApp corresponde al asesor y a la propiedad",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-28",
+    "archivo": "28_whatsapp.feature",
+    "id": "HU28-02",
+    "titulo": "Sin teléfono no ofrece WhatsApp",
+    "tipo": "negativo",
+    "criterio": 4,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades/{propiedades.sinTelefono.codigo_publico_propiedad}\"\nThen no existe enlace WhatsApp",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-28",
+    "archivo": "28_whatsapp.feature",
+    "id": "HU28-03",
+    "titulo": "Gerencia ofrece un enlace de contacto general",
+    "tipo": "positivo",
+    "criterio": 3,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/\"\nThen el contacto del broker abre un mensaje general de WhatsApp",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-29",
+    "archivo": "29_precios_tipo_cambio.feature",
+    "id": "HU29-01",
+    "titulo": "El precio muestra ambas monedas",
+    "tipo": "positivo",
+    "criterio": 1,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades?busqueda={marcador}&departamento=COCHABAMBA\"\nThen la tarjeta de alquiler muestra dólares y bolivianos",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-29",
+    "archivo": "29_precios_tipo_cambio.feature",
+    "id": "HU29-02",
+    "titulo": "El visitante no puede editar el tipo de cambio",
+    "tipo": "negativo",
+    "criterio": 4,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades?busqueda={marcador}\"\nThen el botón \"Guardar tipo de cambio\" no está disponible",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-29",
+    "archivo": "29_precios_tipo_cambio.feature",
+    "id": "HU29-03",
+    "titulo": "La referencia en bolivianos es el producto del precio por el cambio",
+    "tipo": "positivo",
+    "criterio": 2,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen abro la ruta pública \"/propiedades?busqueda={marcador}&departamento=COCHABAMBA\"\nThen la conversión pública de alquiler usa el tipo vigente",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-30",
+    "archivo": "30_responsive.feature",
+    "id": "HU30-01",
+    "titulo": "El menú móvil se abre sin desborde",
+    "tipo": "positivo",
+    "criterio": 3,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen uso una pantalla de 390 por 844\nAnd abro la ruta pública \"/propiedades\"\nAnd pulso el botón \"Abrir menú\"\nThen el botón \"Cerrar menú\" es visible\nAnd la página no desborda horizontalmente",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-30",
+    "archivo": "30_responsive.feature",
+    "id": "HU30-02",
+    "titulo": "Catálogo adaptable a 390 píxeles",
+    "tipo": "alternativo",
+    "criterio": 5,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen uso una pantalla de 390 por 844\nAnd abro la ruta pública \"/propiedades?busqueda={marcador}\"\nThen veo el encabezado \"{propiedades.ventaCasa.titulo_propiedad}\"\nAnd la página no desborda horizontalmente",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-30",
+    "archivo": "30_responsive.feature",
+    "id": "HU30-03",
+    "titulo": "Catálogo adaptable a 768 píxeles",
+    "tipo": "alternativo",
+    "criterio": 5,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen uso una pantalla de 768 por 1024\nAnd abro la ruta pública \"/propiedades?busqueda={marcador}\"\nThen veo el encabezado \"{propiedades.ventaCasa.titulo_propiedad}\"\nAnd la página no desborda horizontalmente",
+    "ejemplo": ""
+  },
+  {
+    "hu": "HU-30",
+    "archivo": "30_responsive.feature",
+    "id": "HU30-04",
+    "titulo": "Catálogo adaptable a 1440 píxeles",
+    "tipo": "alternativo",
+    "criterio": 5,
+    "pasos": "Given que dispongo de datos QA aislados\nWhen uso una pantalla de 1440 por 1000\nAnd abro la ruta pública \"/propiedades?busqueda={marcador}\"\nThen veo el encabezado \"{propiedades.ventaCasa.titulo_propiedad}\"\nAnd la página no desborda horizontalmente",
+    "ejemplo": ""
+  }
+]

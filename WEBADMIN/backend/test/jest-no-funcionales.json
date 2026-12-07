@@ -1,0 +1,13 @@
+{
+  "displayName": "no-funcionales",
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": "..",
+  "testEnvironment": "node",
+  "testMatch": ["<rootDir>/test/no-funcionales/**/*.spec.ts"],
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "collectCoverageFrom": ["src/**/*.ts"],
+  "coverageDirectory": "coverage/no-funcionales",
+  "coverageReporters": ["text", "text-summary", "html", "json", "json-summary", "lcov"]
+}

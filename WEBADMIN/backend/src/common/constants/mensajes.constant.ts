@@ -1,0 +1,22 @@
+export const MENSAJES = {
+  OPERACION_EXITOSA: 'Operacion realizada correctamente',
+  RECURSO_NO_ENCONTRADO: 'No se encontro el recurso solicitado',
+  DATOS_DUPLICADOS: 'Ya existe un registro con esos datos',
+  ERROR_SERVIDOR: 'Ocurrio un error inesperado',
+  NO_AUTORIZADO: 'Debes iniciar sesion para continuar',
+  ACCESO_DENEGADO: 'No tienes permisos para realizar esta accion',
+  SESION_INICIADA: 'Sesion iniciada correctamente',
+  SESION_RENOVADA: 'Sesion renovada correctamente',
+  SESION_CERRADA: 'Sesion cerrada correctamente',
+  CONTRASENIA_ACTUALIZADA: 'Contrasenia actualizada correctamente',
+  ELIMINACION_BLOQUEADA_RELACIONES:
+    'No se puede eliminar el registro porque tiene informacion vinculada',
+  ROL_CREADO: 'Rol creado correctamente',
+  ROL_ACTUALIZADO: 'Rol actualizado correctamente',
+  ROL_DESACTIVADO: 'Rol desactivado correctamente',
+  DIRECCION_CREADA: 'Direccion creada correctamente',
+  DIRECCION_ACTUALIZADA: 'Direccion actualizada correctamente',
+  REGISTRO_ARCHIVADO: 'Registro archivado correctamente',
+  REGISTRO_REACTIVADO: 'Registro reactivado correctamente',
+  REGISTRO_ELIMINADO: 'Registro eliminado correctamente',
+} as const;

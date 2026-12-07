@@ -1,0 +1,641 @@
+{
+  "inicio": "2026-11-28T23:50:35.759Z",
+  "modo": "todo",
+  "estado": "finished",
+  "navegador": "chrome",
+  "versionNavegador": "158.0.8127.37",
+  "versionCypress": "16.4.0",
+  "total": 111,
+  "aprobados": 102,
+  "fallidos": 9,
+  "pendientes": 0,
+  "omitidos": 0,
+  "duracionCypressMs": 614094,
+  "tiempoTotalMs": 676741,
+  "features": [
+    {
+      "archivo": "01_inicio_sesion.feature",
+      "duracionMs": 13829,
+      "casos": [
+        {
+          "titulo": "HU01-01 Acceso administrativo de broker (example #1)",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU01-01 Acceso administrativo de secretaria (example #2)",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU01-01 Acceso administrativo de administrador (example #3)",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU01-02 Contraseña incorrecta no crea sesión",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU01-03 Un asesor no accede a WEBADMIN",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU01-04 Ruta protegida sin sesión",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "02_persistencia_sesion.feature",
+      "duracionMs": 11807,
+      "casos": [
+        {
+          "titulo": "HU02-01 Recargar conserva la sesión",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU02-02 La cookie de refresco recupera el acceso",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU02-03 Cancelar el cierre conserva el acceso",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU02-04 Confirmar el cierre impide volver al panel",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "03_perfil.feature",
+      "duracionMs": 42986,
+      "casos": [
+        {
+          "titulo": "HU03-01 La identidad propia no expone credenciales",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU03-02 Contraseña actual incorrecta conserva la cuenta",
+          "estado": "failed"
+        },
+        {
+          "titulo": "HU03-03 Cambiar contraseña permite autenticarse con la nueva credencial",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU03-04 Cargar y quitar la fotografía de una cuenta sintética",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "04_roles.feature",
+      "duracionMs": 14555,
+      "casos": [
+        {
+          "titulo": "HU04-01 Nombre de rol repetido no altera registros",
+          "estado": "failed"
+        },
+        {
+          "titulo": "HU04-02 broker no administra roles",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU04-03 secretaria no administra roles",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU04-04 Crear y desactivar un rol sintético",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "05_empleados.feature",
+      "duracionMs": 56184,
+      "casos": [
+        {
+          "titulo": "HU05-01 Empleado con identificación duplicada",
+          "estado": "failed"
+        },
+        {
+          "titulo": "HU05-02 Secretaría no accede a empleados",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU05-03 Crear empleado y comprobar persistencia",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU05-04 Archivar y reactivar mueve el registro entre filtros",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU05-05 El correo de empleado debe ser único aunque el CI sea distinto",
+          "estado": "failed"
+        },
+        {
+          "titulo": "HU05-06 El sistema impide eliminar a un empleado con usuario asociado",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "06_usuarios.feature",
+      "duracionMs": 15317,
+      "casos": [
+        {
+          "titulo": "HU06-01 Secretaría consulta sin crear usuarios",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU06-02 Broker dispone del alta de usuario",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU06-03 Crear usuario con la credencial inicial propuesta por el sistema",
+          "estado": "failed"
+        },
+        {
+          "titulo": "HU06-04 Una cuenta referenciada por propiedades no se puede eliminar",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "07_clientes.feature",
+      "duracionMs": 49501,
+      "casos": [
+        {
+          "titulo": "HU07-01 Crear, consultar, actualizar y eliminar cliente sin relaciones",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU07-02 Duplicidad de CI de cliente",
+          "estado": "failed"
+        },
+        {
+          "titulo": "HU07-03 Archivar y reactivar conserva la identidad del cliente",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU07-04 No elimina cliente vinculado",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "08_propietarios.feature",
+      "duracionMs": 52569,
+      "casos": [
+        {
+          "titulo": "HU08-01 Crear, consultar, actualizar y eliminar propietario sin relaciones",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU08-02 Duplicidad de CI de propietario",
+          "estado": "failed"
+        },
+        {
+          "titulo": "HU08-03 No elimina propietario vinculado",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU08-04 Actualizar propietario y consultar el cambio",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU08-05 Archivar y reactivar mueve el registro entre filtros",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "09_direcciones.feature",
+      "duracionMs": 17566,
+      "casos": [
+        {
+          "titulo": "HU09-01 Consultar dirección vinculada a una propiedad QA",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU09-02 Formulario permite registrar una dirección",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU09-03 Registrar dirección mediante selección manual sin proveedor externo",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU09-04 Una dirección existente sin coordenadas se puede consultar",
+          "estado": "failed"
+        }
+      ]
+    },
+    {
+      "archivo": "10_propiedades.feature",
+      "duracionMs": 45427,
+      "casos": [
+        {
+          "titulo": "HU10-01 Consultar información comercial de una propiedad",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU10-02 Porcentajes que exceden el máximo no persisten",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU10-03 Cambiar la operación genera un código público nuevo",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU10-04 Crear una propiedad desde una base genera un código y conserva sus vínculos",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "11_detalle_propiedad.feature",
+      "duracionMs": 10000,
+      "casos": [
+        {
+          "titulo": "HU11-01 Guardar características de una propiedad",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU11-02 Dormitorios no pueden superar ambientes",
+          "estado": "failed"
+        }
+      ]
+    },
+    {
+      "archivo": "12_imagenes.feature",
+      "duracionMs": 48204,
+      "casos": [
+        {
+          "titulo": "HU12-01 Primera imagen queda como portada",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU12-02 GIF rechazado sin guardar imagen",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU12-03 Cambiar la portada deja una única imagen principal",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU12-04 La galería rechaza una imagen que supera 300 KB",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU12-05 Reordenar imágenes secundarias conserva la portada",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU12-06 Eliminar una imagen secundaria retira su objeto de Storage",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "13_documentos.feature",
+      "duracionMs": 53528,
+      "casos": [
+        {
+          "titulo": "HU13-01 Cargar documento PDF en una propiedad",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU13-02 No permite documento sin archivo",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU13-03 Archivo ejecutable rechazado sin alterar los documentos",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU13-04 El documento que supera 5 MB se rechaza sin crear registros",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU13-05 Editar, descargar y eliminar un documento de propiedad",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "14_contratos.feature",
+      "duracionMs": 19137,
+      "casos": [
+        {
+          "titulo": "HU14-01 Consultar contrato operativo existente",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU14-02 Una propiedad contratada no se ofrece nuevamente",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU14-03 Crear contrato de contado y pasar la propiedad a vendida",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU14-04 Eliminar un contrato sin pagos devuelve la propiedad a disponible",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "15_pagos.feature",
+      "duracionMs": 37215,
+      "casos": [
+        {
+          "titulo": "HU15-01 Consultar el cronograma de contado",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU15-02 Pago de la cuota habilitada persiste",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU15-03 Anular el pago del día devuelve la cuota a pendiente",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU15-04 El cronograma habilita solo la siguiente cuota pendiente",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "16_programacion_visitas.feature",
+      "duracionMs": 17286,
+      "casos": [
+        {
+          "titulo": "HU16-01 No ofrece horarios sin las asignaciones necesarias",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU16-02 Registrar visita anónima en un horario disponible",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU16-03 El calendario bloquea una cita para el día en curso",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "17_estados_visitas.feature",
+      "duracionMs": 11043,
+      "casos": [
+        {
+          "titulo": "HU17-01 Confirmar visita pendiente antes de su inicio",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU17-02 Cancelar conserva la visita archivada",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "18_dashboard.feature",
+      "duracionMs": 8657,
+      "casos": [
+        {
+          "titulo": "HU18-01 El panel presenta las secciones operativas",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU18-02 Una visita de la fecha operativa aparece bajo su asesor",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU18-03 Sin citas en la fecha de La Paz se muestra el estado vacío",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "19_tipo_cambio.feature",
+      "duracionMs": 28704,
+      "casos": [
+        {
+          "titulo": "HU19-01 Editar y recuperar el tipo de cambio",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU19-02 Tipo de cambio cero es rechazado",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "20_busquedas_filtros.feature",
+      "duracionMs": 10707,
+      "casos": [
+        {
+          "titulo": "HU20-01 La búsqueda por código devuelve una única propiedad",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU20-02 Una búsqueda inexistente no devuelve propiedades QA",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "21_inicio_publico.feature",
+      "duracionMs": 5735,
+      "casos": [
+        {
+          "titulo": "HU21-01 Inicio presenta gerencia y asesores",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU21-02 Administrador no aparece en el equipo público",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU21-03 El asesor sin foto se identifica con sus iniciales",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "22_equipo_visible.feature",
+      "duracionMs": 4660,
+      "casos": [
+        {
+          "titulo": "HU22-01 Broker y asesor activos aparecen en el equipo",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU22-02 Asesor inactivo no aparece públicamente",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU22-03 Abrir un perfil desde la tarjeta del equipo",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "23_catalogo.feature",
+      "duracionMs": 4577,
+      "casos": [
+        {
+          "titulo": "HU23-01 El catálogo respeta todas las exclusiones públicas",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU23-02 Búsqueda sin coincidencias presenta estado vacío",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU23-03 Cada tarjeta muestra portada o alternativa según la propiedad",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "24_filtros.feature",
+      "duracionMs": 5854,
+      "casos": [
+        {
+          "titulo": "HU24-01 Filtros comerciales combinados conservan sus valores",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU24-02 Limpiar elimina los filtros previos",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU24-03 El filtro de texto identifica una propiedad por su código",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "25_mapa.feature",
+      "duracionMs": 4484,
+      "casos": [
+        {
+          "titulo": "HU25-01 Mapa excluye propiedades sin coordenadas",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU25-02 Marcador filtrado navega a su propiedad",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU25-03 Los filtros sin coordenadas tienen un estado vacío",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "26_detalle_publico.feature",
+      "duracionMs": 6369,
+      "casos": [
+        {
+          "titulo": "HU26-01 Detalle presenta descripción y características",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU26-02 Propiedad archivada no es pública",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU26-03 Propiedad vendida no es pública",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU26-04 El detalle sin imágenes mantiene la dirección textual",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU26-05 La galería permite ampliar la portada",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "27_perfil_asesor.feature",
+      "duracionMs": 4266,
+      "casos": [
+        {
+          "titulo": "HU27-01 Perfil muestra al asesor y sus propiedades",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU27-02 Perfil de asesorInactivo no disponible",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU27-03 Perfil de administrador no disponible",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "28_whatsapp.feature",
+      "duracionMs": 4383,
+      "casos": [
+        {
+          "titulo": "HU28-01 Enlace contextual sin enviar mensajes",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU28-02 Sin teléfono no ofrece WhatsApp",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU28-03 Gerencia ofrece un enlace de contacto general",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "29_precios_tipo_cambio.feature",
+      "duracionMs": 4195,
+      "casos": [
+        {
+          "titulo": "HU29-01 El precio muestra ambas monedas",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU29-02 El visitante no puede editar el tipo de cambio",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU29-03 La referencia en bolivianos es el producto del precio por el cambio",
+          "estado": "passed"
+        }
+      ]
+    },
+    {
+      "archivo": "30_responsive.feature",
+      "duracionMs": 5349,
+      "casos": [
+        {
+          "titulo": "HU30-01 El menú móvil se abre sin desborde",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU30-02 Catálogo adaptable a 390 píxeles",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU30-03 Catálogo adaptable a 768 píxeles",
+          "estado": "passed"
+        },
+        {
+          "titulo": "HU30-04 Catálogo adaptable a 1440 píxeles",
+          "estado": "passed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-labelledby="title desc">
+  <title id="title">Legacy Prime Logo</title>
+  <desc id="desc">Logo vectorial de Legacy Prime con edificios, techo de casa y texto corporativo.</desc>
+  <defs>
+    <linearGradient id="vino" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b0018"/>
+      <stop offset="45%" stop-color="#4b000f"/>
+      <stop offset="100%" stop-color="#260006"/>
+    </linearGradient>
+    <linearGradient id="turquesa" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#13b8b2"/>
+      <stop offset="55%" stop-color="#078d8c"/>
+      <stop offset="100%" stop-color="#006a70"/>
+    </linearGradient>
+    <linearGradient id="celeste" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8edaf5"/>
+      <stop offset="45%" stop-color="#5db8e7"/>
+      <stop offset="100%" stop-color="#2e87bd"/>
+    </linearGradient>
+    <linearGradient id="textoTurquesa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0aa7a3"/>
+      <stop offset="100%" stop-color="#006b72"/>
+    </linearGradient>
+    <filter id="sombraSuave" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.10"/>
+    </filter>
+    <clipPath id="clipEdificioIzquierdo">
+      <polygon points="477,424 557,376 557,581 477,631"/>
+    </clipPath>
+    <clipPath id="clipEdificioDerecho">
+      <polygon points="640,286 778,369 778,628 640,545"/>
+    </clipPath>
+  </defs>
+  <rect width="1254" height="1254" fill="#fbf6ee"/>
+  <g id="marca" filter="url(#sombraSuave)">
+    <g id="isotipo" stroke-linejoin="miter" stroke-linecap="butt">
+      <path d="M568 574 L568 250 L672 177 L672 285" fill="none" stroke="url(#vino)" stroke-width="22"/>
+      <polygon points="477,424 557,376 557,581 477,631" fill="url(#turquesa)"/>
+      <g clip-path="url(#clipEdificioIzquierdo)">
+        <rect x="499" y="439" width="7" height="145" fill="#ffffff" opacity="0.96"/>
+        <rect x="512" y="446" width="7" height="145" fill="#ffffff" opacity="0.96"/>
+        <rect x="525" y="453" width="7" height="145" fill="#ffffff" opacity="0.96"/>
+        <rect x="538" y="460" width="7" height="145" fill="#ffffff" opacity="0.96"/>
+      </g>
+      <polygon points="640,286 778,369 778,628 640,545" fill="url(#celeste)"/>
+      <g clip-path="url(#clipEdificioDerecho)">
+        <polygon points="688,378 758,418 758,444 688,404" fill="#ffffff" opacity="0.96"/>
+        <polygon points="689,422 760,462 760,476 689,436" fill="#ffffff" opacity="0.96"/>
+        <polygon points="689,458 760,499 760,513 689,472" fill="#ffffff" opacity="0.96"/>
+        <polygon points="689,494 760,536 760,550 689,508" fill="#ffffff" opacity="0.96"/>
+        <polygon points="689,530 760,573 760,587 689,544" fill="#ffffff" opacity="0.96"/>
+      </g>
+      <path d="M421 708 L626 560 L725 636 L725 583" fill="none" stroke="url(#vino)" stroke-width="23"/>
+      <path d="M626 560 L832 708" fill="none" stroke="url(#vino)" stroke-width="23"/>
+      <path d="M594 708 L594 674 C594 653 608 637 626 637 C644 637 658 653 658 674 L658 708 Z" fill="url(#turquesa)"/>
+      <path d="M626 638 L626 708 M594 674 L658 674" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="square"/>
+    </g>
+    <text x="627" y="881" text-anchor="middle" transform="translate(627 0) scale(1.22 1) translate(-627 0)" font-family="Cinzel, 'Trajan Pro', 'Times New Roman', Georgia, serif" font-size="170" font-weight="400" letter-spacing="30" textLength="1000" lengthAdjust="spacing" fill="url(#vino)">LEGACY</text>
+    <line x1="178" y1="960" x2="337" y2="960" stroke="url(#textoTurquesa)" stroke-width="4"/>
+    <line x1="912" y1="960" x2="1075" y2="960" stroke="url(#textoTurquesa)" stroke-width="4"/>
+    <text x="627" y="992" text-anchor="middle" transform="translate(627 0) scale(1.10 1) translate(-627 0)" font-family="Montserrat, Avenir, Arial, sans-serif" font-size="88" font-weight="300" letter-spacing="38" textLength="500" lengthAdjust="spacing" fill="url(#textoTurquesa)">PRIME</text>
+  </g>
+</svg>

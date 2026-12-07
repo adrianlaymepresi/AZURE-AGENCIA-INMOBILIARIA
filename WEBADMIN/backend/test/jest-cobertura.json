@@ -1,0 +1,34 @@
+{
+  "displayName": "cobertura-consolidada",
+  "moduleFileExtensions": [
+    "js",
+    "json",
+    "ts"
+  ],
+  "rootDir": "..",
+  "testEnvironment": "node",
+  "testMatch": [
+    "<rootDir>/test/unitarias/**/*.spec.ts",
+    "<rootDir>/test/integracion/servicios/**/*.spec.ts",
+    "<rootDir>/test/e2e/**/*.e2e-spec.ts",
+    "<rootDir>/test/funcionales/**/*.spec.ts",
+    "<rootDir>/test/no-funcionales/**/*.spec.ts",
+    "<rootDir>/test/integracion/persistencia/**/*.spec.ts"
+  ],
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "collectCoverageFrom": [
+    "src/**/*.ts"
+  ],
+  "coverageDirectory": "coverage/consolidada",
+  "coverageReporters": [
+    "text",
+    "text-summary",
+    "html",
+    "json",
+    "json-summary",
+    "lcov"
+  ],
+  "testTimeout": 30000
+}

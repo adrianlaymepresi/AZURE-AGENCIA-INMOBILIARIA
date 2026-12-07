@@ -1,0 +1,13 @@
+{
+  "displayName": "unitarias",
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": "..",
+  "testEnvironment": "node",
+  "testMatch": ["<rootDir>/test/unitarias/**/*.spec.ts"],
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "collectCoverageFrom": ["src/**/*.ts"],
+  "coverageDirectory": "coverage/unitarias",
+  "coverageReporters": ["text", "text-summary", "html", "json", "json-summary", "lcov"]
+}

@@ -1,0 +1,11 @@
+node_modules/
+.cache/
+.runtime/
+.qa/
+cypress.env.json
+reportes/*
+!reportes/.gitkeep
+!reportes/verificacion.json
+!reportes/ambiente.json
+!reportes/auditoria-qa.json
+!reportes/resumen.json

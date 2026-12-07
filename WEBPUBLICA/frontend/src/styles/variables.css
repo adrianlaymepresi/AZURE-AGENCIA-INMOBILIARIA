@@ -1,0 +1,44 @@
+:root {
+  --fuente-cuerpo: 'Aptos', 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --fuente-titulos:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --color-verde-profundo: #0b3b2f;
+  --color-verde-principal: #1b6b54;
+  --color-verde-suave: #d7eadf;
+  --color-cafe: #6f4e37;
+  --color-cafe-suave: #ead8c4;
+  --color-crema: #fff6e8;
+  --color-crema-intensa: #f8ecd8;
+  --color-celeste: #e8f6fb;
+  --color-celeste-intenso: #cdeaf4;
+  --color-dorado-suave: #c7b588;
+  --color-fondo: #edf8f8;
+  --color-superficie: rgba(255, 252, 244, 0.92);
+  --color-superficie-fuerte: #fffdf7;
+  --color-superficie-oscura: #123229;
+  --color-texto: #12251f;
+  --color-texto-suave: #536760;
+  --color-texto-contraste: #f8f5ed;
+  --color-borde: rgba(27, 107, 84, 0.18);
+  --color-borde-fuerte: rgba(18, 37, 31, 0.16);
+  --color-sombra: rgba(12, 53, 40, 0.12);
+  --color-sombra-profunda: rgba(12, 53, 40, 0.2);
+  --color-resalte: #8ab6c5;
+  --degradado-principal: linear-gradient(
+    135deg,
+    rgba(215, 234, 223, 0.95),
+    rgba(255, 246, 232, 0.98) 45%,
+    rgba(232, 246, 251, 0.96)
+  );
+  --degradado-acento: linear-gradient(
+    135deg,
+    rgba(11, 59, 47, 0.95),
+    rgba(27, 107, 84, 0.88)
+  );
+  --radio-xs: 10px;
+  --radio-sm: 16px;
+  --radio-md: 22px;
+  --radio-lg: 30px;
+  --contenido-maximo: 1180px;
+  --contenido-padding: clamp(18px, 2.5vw, 32px);
+}
