@@ -142,8 +142,17 @@
           ansible.builtin.command: docker logout
           changed_when: false
           no_log: true
-    - name: Levantar contenedores y esperar salud
-      ansible.builtin.command: docker compose up -d --wait --wait-timeout 240
+    - name: Levantar aplicaciones y esperar salud
+      ansible.builtin.command: docker compose up -d --wait --wait-timeout 240 backend admin publica
+      args:
+        chdir: '{{ directorio }}'
+    - name: Validar configuracion Nginx antes de recrear
+      ansible.builtin.command: docker compose run --rm --no-deps nginx nginx -t
+      args:
+        chdir: '{{ directorio }}'
+      changed_when: false
+    - name: Recrear Nginx y esperar salud
+      ansible.builtin.command: docker compose up -d --no-deps --force-recreate --wait --wait-timeout 120 nginx
       args:
         chdir: '{{ directorio }}'
     - name: Validar Nginx
